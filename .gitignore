@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.tox/
+.env
+.DS_Store
+checkpoints/
+data_cache/
+results/run_log.txt
+.idea/
+.vscode/
+.trae/
+*.pt
+*.npz

@@ -1,0 +1,853 @@
+TOTAL PAGES: 17
+================================================================================
+
+========== PAGE 1 ==========
+
+Skill Demand Forecasting Using Temporal Knowledge Graph
+Embeddings
+YousraFettacha,∗,1, AdilBahajb,1 and MounirGhoghob,c
+aGhentUniversity,IDLab,DepartmentofElectronicsandInformationSystems,GhentBelgium
+bCOLCOM,UniversityMohammedVIPolytechnic,RabatMorocco
+cFacultyofEngineering,UniversityofLeeds,UnitedKingdom
+ARTICLE INFO ABSTRACT
+Keywords: Rapid technological advancements pose a significant threat to a large portion of the global
+Knowledgegraphs workforce,potentiallyleavingthembehind.Intoday’seconomy,thereisastarkcontrastbetween
+LaborMarket thehighdemandforskilledlabourandthelimitedemploymentopportunitiesavailabletothose
+Temporallinkprediction whoarenotadequatelypreparedforthedigitaleconomy.Toaddressthiscriticaljunctureand
+Representationlearning gain a deeper and more rapid understanding of labour market dynamics, in this paper, we
+approachtheproblemofskillneedforecastingasaknowledgegraph(KG)completiontask,
+specifically,temporallinkprediction.Weintroduceournoveltemporalconstructedfromonline
+jobadvertisements.WethentrainandevaluatedifferenttemporalKGembeddingsfortemporal
+link prediction. Finally, we present predictions of demand for a selection of skills practiced
+byworkersintheinformationtechnologyindustry.Thecodeandthedataareavailableonour
+GitHubrepository(https://github.com/team611/JobEd).
+1. Introduction
+As the employment landscape transforms due to emerging technologies, students and employees must confront
+the reality of skill gaps. This discrepancy between the skills possessed by the workforce and those sought after by
+employers has the potential to result in millions of unfilled positions over the next decade Garcia de Macedo et al.
+(2022)carryingsignificanteconomicandsocialconsequences.Preciseprojectionsoffuturelabourmarketconditions
+canempowercurrentlearnerstooptimizetheirfutureproductivityandalignwithemployers’requirements.Although
+theownershipofthisgaplieswithindividuals–students,andemployees–numerousentitiesplayaroleinnurturing
+andmanaginghumancapital.Educationalinstitutions,governmentbodies,andbusinessescanenhancetheirdecision-
+making regarding human capital when equipped with accurate labour market forecasts. When decision-makers –
+includingstudents,educationalinstitutions,governmentbodies,andbusinesses–relyonrecenttrendstoguidetheir
+choices,theyimplicitlymakepredictionsaboutfuturedevelopmentsYazdanianetal.(2022).
+Labourmarketdemandforecastingstartedasworkforcedemandforecasting.Inthistask,researcherstrytopredict
+theevolutionoflabourdemandbasedonpreviousobservationsKwaketal.(1977)Ward(1996)Woolardetal.(2003)
+Chanetal.(2006).Themeasureoflabourdemandinthesestudiesisthenumberofworkersrequiredforajob.However,
+theseapproachessufferfrommultiplelimitationsthathinderthegeneralizationandadaptabilityofthesolutions.These
+approachestrytomodeltheevolutionoflabourdemandwhichcanbelimitedtoacompany,sector,regionandother
+contextual information. This stifles the generalization of the data and the approaches to other settings. In addition,
+focusingonmodellingjobdemandandnotskilldemandignorestheever-changinglandscapeofthejobmarket,which
+generatesnewjobtitlesconsistentlyandrequiresnewskillsforoldjobtitles.
+Standard forecasting models, like time series and machine learning methods, often treat skills and jobs as
+isolated entities or rely on simple, direct relationships. KGs represent entities (such as skills and jobs) as nodes
+andtherelationshipsbetweenthemasedges.Thisstructurenaturallycapturestheintricatewebofdependenciesand
+interactions,allowingforamorenuancedunderstandingofhowskillsareconnectedtojobrolesandindustrytrends
+Chaoetal.(2024).
+∗Correspondingauthor
+yousra.fettach@uir.ac.ma(Y.Fettach);adil.bahaj@uir.ac.ma(A.Bahaj);mounir.ghogho@uir.ac.ma(M.Ghogho)
+ORCID(s):
+1Theseauthorscontributedequallytothiswork.ThisworkhasbeendoneattheInternationalUniversityofRabat.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page1of16
+5202
+rpA
+41
+]YC.sc[
+2v33270.4052:viXra
+
+========== PAGE 2 ==========
+
+Inapracticalsettingtraditionalmodelsrequiretheavailabilityofquantitativemeasurestobeusedinforecasting
+foreachjobanditscorrespondingskills.Thiscanpresentalimitationfornewjobs,skillsorjob-skillpairs.However,
+thisisnotthecaseforskilldemandforecastingasatemporallinkprediction.
+Tomitigatesomeoftheselimitations,laterresearchtriedtosolveskilldemandforecastingbypredictingthedemand
+forcertainskillsinajobtitleandhowtheyevolvewithtimeWolfetal.(2023)Chaoetal.(2024)VaidyaandDhruv
+(2021),Dawsonetal.(2020)Jaramilloetal.(2020).Thesestudieshoweverassumetheavailabilityofsufficientdata
+thatquantifiesthedemandforaskillofagivenjobtitlewithtime,afterwhichtheycanonlymodelthatparticularskill
+for that particular job title. Consequently, these studies only focus on a set of jobs with established skills and don’t
+generalizetoemergingskills.Tosurpasstheselimitationswemodelthesemanticsofskillsandjobtitlesbyexploring
+thehigh-levelrelationsbetweenthemandotherattributesthataffecttheflowofdemandinthejobmarket.Compared
+to the previous settings, this setting allows for the forecasting of skill demands between jobs and skills that haven’t
+beenlinkedhistorically.Toachievethiswemodeltheinteractionsbetweenjobs,skillsandotherrelatedconceptsas
+atemporalknowledgegraphCaietal.(2024)andformulatetheforecastingproblemasatemporalknowledgegraph
+linkpredictionproblem.
+KnowledgeGraphs(KGs)playacrucialroleinstructuringreal-worldfacts,traditionallypresentingstaticsnapshots
+ofcurrentknowledge.However,thereisagrowinginterestinTemporalKnowledgeGraphs(TKGs)thataimtocapture
+theintricatetemporaldynamicsofinformation(LeblayandChekol(2018),García-Duránetal.(2018),Lacroixetal.
+(2020)).RecentendeavoursinthefieldofTKGsfocusonpredictingfuturemissinglinks,involvingaqueryabouta
+specific time and associated historical facts. For example, a query could be "What team will win the World Cup in
+2026?".Thegoalistoidentifythemostappropriateentity(suchasafootballteam)fromasetofoptionstocomplete
+themissinginformation.Essentially,TKGshelppredictfuturerelationshipsinevolvingknowledgecontexts.Inthis
+context,temporalKGcompletioncanbeusefulinthediscoveryofnewrelationshipsbetweenentities.Forexample,
+new jobs have limited information available, to mitigate this, KG completion can be used to uncover the new jobs’
+relationtoexistingskillsorviceversa.
+Inthiswork,weexploretemporalknowledgegraphforecastingtopredicttheevolutionofskilldemandinthejob
+market.ToachievethisobjectiveweuseJobEdKG,aKGintroducedinFettachetal.(2024).JobEdKGisextracted
+frompublicjobpostingsandonlinecourses.Itcontainsaplethoraofentitiesandrelationsthatlinkjobsandskillsand
+other related concepts (e.g. courses, companies, sectors...). JobEdKG facts have a temporal validity, which signifies
+thetimestampofthefirstjobpostingwheretheyoccurinthesourcedata.Thecontributionsofthisworkinclude:
+• We formulate the job skill forecasting problem as a temporal link prediction problem. This approach takes
+advantageofexistinghigh-orderrelationshipsbetweenjobsandskillsviarelatedconcepts(e.g.sector,company,
+courseetc)topredicttheevolutionoflinkstrengthbetweenjobsandskills.
+• Introducing a novel temporal KG, which contains high-order relationships between jobs, skills and related
+concepts.Toourknowledge,thisistheonlytemporalKGonthesubjectofjob-skillevolution.
+• Trainingandevaluatingmultiplemodelsonthetaskoftemporallinkpredictionandleveragingthesemodelsto
+inferthetemporalevolutionofexistingandunseenjob-skillpairs.
+Theorganizationofthispaperisoutlinedasfollows:Section2providesanexaminationoftherelatedliterature.
+Section3outlinesabriefrun-throughJobEdKG(Fettachetal.(2024))andthedescriptionandimplementationdetails
+ofourKGcompletionmodel.TheexperimentsweconductedarepresentedinSection4wherewealsoshowcasethe
+resultsofourcasestudyanddiscussfurtherimplicationsofourwork.Finally,weconcludethepaperinSection7.
+2. BackgroundandRelatedwork
+Therecentemphasisonskillshasbecomepossibleduetoadvancementsinnaturallanguageprocessing(NLP)and
+thedigitalizationoftextsrelatedtothelabourmarket.Jobadvertisementsoffervaluableinsightsintolabourdemand,
+whileresumesandsocialmediaprofilesprovideinformationabouttheskillspossessedbydifferenttypesofworkers.In
+thenextfewsubsections,weexploreskilldemandforecasting,theuseofknowledgegraphstoanalyzethejobmarket
+andtemporalKGembeddingsincomparisonwithtimeseriesforecasting.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 2 of 16
+
+========== PAGE 3 ==========
+
+2.1. SkillDemandForecasting
+Research on predicting skill demand and supply can be broadly classified into two categories: expert-based and
+learning-based methods. Expert-based approaches analyze skill shifts using survey data, often providing general
+forecastingresultsbasedonexpertdomainknowledge.Learning-basedmethods,ontheotherhand,offermoredetailed
+predictions by leveraging machine learning techniques to identify patterns and implications. Expert-based studies
+startedwithstudiessuchasWard(1996)Woolardetal.(2003)Chanetal.(2006)thatfocusedonworkforcedemand
+forecastingwhichfacedmanylimitationsbecauseofthelackofgeneralizationinthesemethods.
+Learning-based methods focused on skill demand forecasting. Studies like Vaidya and Dhruv (2021) used the
+SVMmodeltopredicttheskillsbasedonprofession.OtherslikeDawsonetal.(2020)usedtheXGBoosttopredict
+yearlyskillsshortagesinlabourmarkets.StudiessuchasJaramilloetal.(2020)builtaspatialrepresentationofthejob
+marketthatallowsfortrackingchangeinskills’demand,however,thisrepresentationdidn’tincorporateanytemporal
+information. Similarly, Liu et al. (2021) used multiple neural networks to match jobs to skills. Time series analysis
+approaches were also utilized in this direction of research, where Garcia de Macedo et al. (2022) used time series
+forpracticalskillsdemandforecastingandSibaraniandScerri(2020)presentedamethodologyforthediscoveryof
+in-demandskillsetsbasedontheobservationofskillsclustersinatimeseries.
+2.2. Knowledgegraphsinanalyzingthejobmarket
+Studiessuchas(Luoetal.(2019))havetackledtheissueofemploymentrepresentationinKGs.Inordertocapture
+thesimilarityandorderingrelationshipsbetweenjobtitlesandbusinesspairings,theauthorscreatedarepresentation
+of employment roles. The Skills & Occupation KG developed in (de Groot et al. (2021)) is the most recent study
+in this field of job advice. This KG was created by incorporating external job ads into the taxonomies of skills and
+occupations that already existed. Another study created a KG to represent the artificial intelligence job market and
+theaccompanyingnecessaryabilities(Jiaetal.(2018)).TheKGmadeiteasiertoinvestigatetheconnectionsbetween
+variousAI-relatedkeycompetencies.JobEdKGisanotherimportantpieceofliteratureFettachetal.(2024)wherethe
+authorsbuiltaKGbasedonjobpostingsandMassiveOpenOnlineCourses(MOOCs)torecommendonlinecourses
+andpredictin-demandskillsbasedonuncertainKGembeddings.
+2.3. TemporalKGsembedding
+KGembeddingsaimtogeneratelow-dimensionalrepresentationsofentitiesandrelationshipsWangetal.(2017).
+Theseembeddingsrelyondifferentcomponentssuchastheembeddingspaceandthescoringfunctionthatmeasures
+theplausibilityoffactualtriples.
+Recentmethodshavetakenintoconsiderationthetemporalinformationformoreaccurateembeddingsandbetter
+linkprediction.InspiredbythetaxonomyinHanetal.(2021),wedividetheliteratureonTKGembeddingintothree
+categories:timestampembedding,time-dependententityembeddinganddeeptemporalrepresentation.
+Timestampembedding(TE)modelslearnrepresentationforeachdiscretetimestamp.TTransELeblayandChekol
+(2018)isanexample,whichextendsTransEbyaddingonemoreembeddingfunctionmappingtimestampstohidden
+representations.Thiskindofembeddinghasseverallimitationssinceitleadstomoresyntheticrelationsthannecessary
+intheKG.OthermodelssuchasHyTEDasguptaetal.(2018)exploredprojections.HyTEincorporatestimeinthe
+entity-relationspacebyassociatingeachtimestampwithacorrespondinghyperplane.
+Time-dependent entity embedding (TEE) models are built on taking time and the entity as inputs to the entity
+embeddingfunctionandprovidingahiddenrepresentation,thatincorporatestime,asanoutput.Suchmodelsinclude
+DE-SimplEGoeletal.(2020),whichwasinspiredbythesuccessofthediachronicwordembeddings,andAtiSeXu
+etal.(2020a),whichincorporatestemporalinformationintoentity/relationrepresentationsbyusingadditivetimeseries
+decomposition.OthermodelssuchasTeRoXuetal.(2020b),3DRTEWangetal.(2020)andRotateQVsChenetal.
+(2022) used rotations to incorporate time in the entity-relation embedding. TeRo applies this in the complex space
+whereas3DRTEandRotatQVSdothesameinthequaternionspace.
+Usingdeeptemporalrepresentation(DTR)learningtointegratetimewasalsoanimportantdirectionthatcertain
+studies have taken. García-Durán et al. (2018) utilized recurrent neural networks (RNN) to incorporate temporal
+informationintotherelationrepresentationsofDistMultandTransE.Byfeedingtimecharactersandthestaticrelation
+embeddingtoanLSTM,themodellearnsatemporalembeddingforeachrelation.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 3 of 16
+
+========== PAGE 4 ==========
+
+2.4. Timeseriesforecastingvs.TKGlinkforecasting
+There is a distinction between time series forecasting and TKG forecasting. Time series forecasting entails the
+predictionoffuturemeasuresfrompastmeasuresChenetal.(2024),whileTKGforecastingisthetaskoflearningthe
+temporaldynamicsandhowtheyaffectthesemanticsofTKGentitiesandrelationsDuetal.(2023).Specifically,intime
+seriesforecastingtimeisusedasanindextotheobservationsofameasuretoorderthemsequentially,whileinTKG
+forecastingitisconsideredafeatureanditsinfluenceonthesemanticsoftheTKGismodelleddirectly.Fromanother
+perspective, TKG forecasting is a self-supervised task, while time series forecasting is a supervised task, meaning
+that time series forecasting requires the existence of high-quality supervision data to work, which can be a limiting
+factorinthecaseofjob/skilldemandforecastingsincetheyaresignificantlysparseChenetal.(2024).However,by
+directlymodellingthetemporaldynamicsofentitiesandrelations,TKGforecastingsurpassestheinherentsequential
+limitationsofforecastingapproachesandtheneedforsupervisedmeasures.Inaddition,sincetimeseriesforecasting
+andTKGforecastingsolvetotallydifferenttasksunderdifferentassumptions,comparingtheseapproachesispointless
+andcan’tbedonepractically.
+3. Methodology
+Inthissection,webrieflygothroughthepipelineofJobEdKGFettachetal.(2024)constructionbeforeweexplain
+thetemporalKGembeddingmethodsweexperimentedwith.
+3.1. Data:JobEdKG
+WeconstructedJobEdKGFettachetal.(2024)usingonlinejobpostingsandcourses.Wecompiledjobpostings
+fromtheMoroccanwebsiteRekrute.com2,spanningfromNovember2005toSeptember2022.Eachjobpostinginour
+datasetincludesvariousdetailssuchasthejobtitle,cognitive(hard)andnon-cognitive(soft)skillsrequired,thehiring
+company,theeconomicsectorassociatedwiththejob,thejob’slocation,educationalprerequisites,requiredexperience,
+contracttype,jobfunction,postingdate,andexpirationdate.Toensuredataaccuracyandpreventduplicateentries,
+we used unique identifiers from recruiter companies found on the website. We retained only those job postings that
+offeredpositionswithinMoroccancities.Thefinaldatasetconsistsof99,676jobpostings,encompassingbothEnglish
+and French content. Additionally, we collected Massive Open Online Courses (MOOCs) from Coursera using the
+website’sAPI.TheresultingMOOCdatasetcomprisesatotalof10,180courses,featuringcoursenames,descriptions,
+specializations,andinstructorinformation.
+In order to extract hard skills from the different job postings and course descriptions we opted for a rule-based
+approachthatusesexistingdatabasesofhardskillsandextractsskillsusingtheSpacylibraryruleminingmodule3.
+WeextractedhardskillsinbothFrenchandEnglish.ForthehardskillsmentionedinEnglish,weusedanexistingset
+of rules from Jobzilla 4. For the hard skills mentioned in French, we constructed our own set of rules based on the
+ESCO5andROME6hardskillsdatasets.
+Fortherule-buildingprocessfromrawskillsdata,foreachhardskill,weappliedanexactword-buildingprocess
+and a POS (Part-of-speech) tagging-based process. After extracting the hard skills using the rules, we identify the
+incompletenessofasignificantnumberofthem,soweapplysentencefilteringusingtheTextAttackmodel7.Seeing
+thatthismodelistrainedonEnglishdata,wetranslatedtheextractedskillsusingtwotranslators:Argostranslator8
+andatransformer-basedtranslator9.Aftertranslatingtheskills,weusethepre-trainedTextAttackmodeltoidentify
+ifthesentence(skillinourcase)iscompleteornotinadditiontoquantifyingthedegreeoftheircompletenesswith
+an acceptability score Fettach et al. (2024). Relations are extracted based on the co-occurrence of different types of
+entitiesinthesamejobofferorthesamecourse.Forexample,ifajobofferdescribesajobtitlebelongingtoacertain
+sector,thenthatjobtitleandsectorarelinked.Theoutcomesofskillentityrecognitionwerecombinedwithrelation
+extraction to create a dataset that includes hard skills, soft skills, economic sector, recruiter company, function, and
+coursesforeachjobtitle.
+2https://www.rekrute.com/
+3https://spacy.io/usage/rule-based-matching
+4https://github.com/pandmi/jobzilla_ai
+5https://esco.ec.europa.eu
+6https://www.pole-emploi.fr/employeur/vos-recrutements/le-rome-et-les-fiches-metiers.html
+7https://huggingface.co/textattack/roberta-base-CoLA
+8https://github.com/argosopentech/argos-translate
+9https://huggingface.co/Helsinki-NLP/opus-mt-fr-en
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 4 of 16
+
+========== PAGE 5 ==========
+
+Entity types Number of nodes
+Job titles 9736
+Hard skills 32824
+Soft skills 21
+Courses 10180
+Locations 35
+Recruiters 2714
+Sectors 133
+Functions 75
+Table 1
+Entity types and number of nodes of T-JobEdKG
+JobEdKGwasconstructedasanuncertainKG,meaningeachlinkbetweenthenodeshasascoreofuncertaintybut
+forthiswork,wedon’tconsiderthesescoresandwefocusonthetimestampsforeachlinkthatindicatesthevalidity
+of the fact at a certain time point so for example if the job "manager" required the skill "Excel" in the timestamp
+"11/11/2006"thatlinkwouldbepresentintheKGstartingthattime.Tocreatesomesortofdifferentiationbetween
+thetemporalJobEDKGandJobEDKG.WerefertotheknowledgegraphinthispaperbyT-JobEDKG.
+Since the source data is well structured we didn’t need to apply advanced entity resolution techniques. For job
+titles, we used fuzzy matching of job titles, such that if two job title names Levenshtein distance Navarro (2001) is
+belowathresholdtheyareconsideredsimilar.Foralltheotherentitiesweusedexactmatching.Wewereabletouse
+exactmatchinginentitiessuchascourses,companies,andsoftskillsbecausetheyarestandardisedfromthesource
+websites.Inthecaseofhardskills,theextractionprocessisrule-basedanditmapstheextractedhardskillstoafinite
+set of hard skills from the ESCO and ROME datasets. Consequently, we were able to use exact matching for entity
+resolution.
+Theknowledgegraph(KG)resultingfromtheprocessoutlinedinFigure1anddiscussedintheprevioussection
+comprisesatotalof55718nodes.ThenumberofnodesforeachentitytypeisshowcasedinTable1.Thesenodesare
+interconnectedbyanetworkof1296374relationsacross12distincttypes.ThemetamodelforourKGisinFigure2.
+Thelocationentitiescorrespondtothecitieswherecompaniesthatpostedjoboffersaresituated.Recruiters’entities
+denotethenamesofthecompaniesthatpostedthejoboffers,whilesectornodesrepresenttheeconomicsectorsfeatured
+on the Rekrute website. The relationships established between job titles and entities of the mentioned types convey
+semantic significance. These relationships fall under the ’belongs_to’ relationship type, connecting job titles as the
+primaryentitiestothecompaniesasthesecondaryentities.Thissignifiesthejob’sassociationwithaspecificcompany.
+The’requires’relationlinksjobsasprimaryentitiestotheskillsassecondaryentities,indicatingtheskillsnecessary
+foraparticularjob.The’located’relationassociatesjobsasprimaryentitieswithlocationsassecondaryentities,while
+the’has’relationconnectsjobtitlesasprimaryentitiestotheirrespectivefunctions.
+Otherrelationtypeslinkskillstooneanother,suchas’co_occurs_with,’whichestablishesconnectionsbetween
+skill entities based on their co-occurrence in the same job offer, or to different types of entities, like ’acquired_by,’
+whichconnectsskillsasprimaryentitiesandcoursesassecondaryentities.The’provides’relationassociatesMOOCs
+asprimaryentitieswithskillsassecondaryentitiestoconveytheskillsofferedbyaspecificcourse,whilethe’favors’
+relation links MOOCs as primary entities with job titles as secondary entities, indicating preferences or affinities
+betweenthem.
+Job Ads
+Data collection Data processing r S e k c i o ll g e n n it t i i o ty n Triple extraction Co s n c f o id ri e n n g ce T-JobEdKG
+MOOCs
+Figure 1: Overview of the methodology for building T-JobEdKG
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 5 of 16
+
+========== PAGE 6 ==========
+
+urs _
+wit h
+co-occurs_with co-occurs_with
+o-
+occ
+co-occurs_with Hard skill
+c
+Soft skill needed_for
+needed_for
+a c
+q p u requires ro v id
+e
+s
+ire d _
+b
+y
+requires
+Job title requires
+locates
+favors Course
+b e d e lo ato n g o c_t s _ Location i s _l o n g s h a s to b el d s a s e h e
+n Sector
+Recruiter
+yb
+Y
+Y Y DD/MM/YYYY
+DD/MM/YYYY
+Y M/
+M
+D/ DD/MM/YYYY
+D
+DD/MM/YYYY
+DD/MM/YYYY
+DD/MM/YYYY
+DD/MM/YYYY
+h
+ur
+s _
+wit
+_
+wit h
+c s c o _ o c _ o c c ur
+o
+c
+Function
+YYYY/MM/DD
+D
+D /M
+M D D /M /Y Y Y M Y
+/Y
+Y
+Y Y
+DD/MM/YYYY
+DD/ M
+M/YYYY
+M/ Y Y Y
+Y
+D D /M DD/MM/YYYY M M D/ /Y D Y Y Y YYYY/MM/DD M M/ Y Y Y Y Y D D /M M /Y Y D/ Y Y Y Y D Y M/
+M
+D/ Y
+D Y Y Y
+M/ M
+D/ Y Y D Y Y M/ M D/
+D
+Figure 2:MetamodelofT-JobEdKG.DD/MM/YYYYstandsforthetimestampsassociatedwithlinks(day,month,year)
+3.2. TemporalKGLinkPrediction
+TemporalKGforecastingpredictsfuturelinksbasedonpastfacts.Practically,itimpliespredictingthetail𝑡based
+onaquestion(ℎ,𝑟 ,?,𝜏 )andthepreviousfacts ,where𝑟 ,𝜏 denotetherelationandtimestampofthequestion.
+𝑞 𝑞 𝜏 𝑞 𝑞
+𝑞
+Temporal KG forecasting involves ranking all entities of the specific timestamp and obtaining the most likely links
+giventhetimestamp.Wepresentthepreliminariesforthisasfollows:
+TemporalKG. Supposethat,,and representtheentityset,relationset,andtimestampset,respectively.The
+temporalKGisacollectionofquadruples,whichcanbeexpressedas
+={(ℎ,𝑟,𝑡,𝜏),ℎ,𝑡∈,𝑟∈,𝜏 ∈} (1)
+(ℎ,𝑟,𝑡,𝜏)denotesaquadruple;ℎand𝑡representtheheadandtail,respectively.𝑟representstherelation,and𝜏represents
+thetimethatthequadrupleoccurs.
+ThetaskoftemporalKGforecasting. Supposethatfactshappeningbeforetheselectedtime𝜏 canbeexpressed
+𝑘
+as
+ 𝜏 ={(ℎ 𝑚 ,𝑟,𝑡 𝑛 ,𝜏 𝑖 )∈ | 𝜏 𝑖 <𝜏 𝑘 } (2)
+𝑘
+TemporalKGlinkpredictionisthetaskofpredictingmissinglinksfromexistingones.Toachievethatweembed
+entities and relations to low dimensional representation space and transform those structural representations using
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 6 of 16
+
+========== PAGE 7 ==========
+
+Forward Training
+JobEd KG Positive Triples
+𝒢= ℎ,𝑟,𝑡,𝜏 𝑖 𝑖 𝒯
+Entities embedding Temporal Entities embedding Loss function
+Embedding 𝐡,𝐭 𝒉𝝉,𝒕𝝉 fu S n c c o t r i e o n ℒ= max 0,𝛼−𝑓 ℎ,𝑟,𝑡,𝜏
+layer ℎ,𝑟,𝑡,𝜏 ∈𝒯 ℎ′,𝑟′,𝑡′,𝜏′ ∈𝒯′
+Negative Temporal Relation embedding 𝑓 ℎ,𝑟,𝑡,𝜏 +𝑓 ℎ′,𝑟′,𝑡′,𝜏′
+Sampling Relation embedding 𝐫 𝒓𝝉
+Negative triples
+𝒯′ Backpropagation
+Inference
+Entities embedding Temporal Entities embedding
+ℎ,𝑟,𝑡,𝜏 𝒉,𝒕 𝒉𝝉,𝒕𝝉 Score function
+𝑓 ℎ,𝑟,𝑡,𝜏
+Temporal Relation embedding
+Relation embedding 𝒓 𝒓𝝉
+Figure 3: Training and inference on temporal KGs. The model is trained on triples with timestamps. It learns temporal
+embeddings to rank correct triples higher than incorrect ones. After training, it can predict missing or future relations.
+temporal information to obtain temporal embeddings of entities or/and relations. These embeddings are then fed to
+a scoring function to obtain the likelihood of the existence of a relation between the two entities given the time
+of observation. Figure 3 summarizes the temporal KG link prediction training and inference process. The process
+startswithtraining,wherethemodelisprovidedwithtriplesintheformof(head,relation,tail,timestamp).During
+training,themodellearnstemporalembeddingsforentitiesandrelationsbyoptimizingascoringfunctionthatsampled
+via negative sampling, which ranks the correct triples higher than incorrect (negative) triples. Temporal aspects are
+integrated through methods such as time-aware embeddings (DE-TransE, DE-DistMult) or recurrent models (TA-
+TransE,TA-DistMult)thataccountforchangesinrelationshipsovertime.Oncetrained,themodelundergoesinference
+onunseendata.Givenaquery(e.g.,predictingafuturerelation),themodelgeneratespredictionsbyrankingpossible
+tailsfora(head,relation)pairorpredictingmissingrelations.Inwhatfollowsthedetailtheapproachesusedtoembed
+thetemporalKG.
+3.2.1. Embeddinglayer
+Theobjectiveoftheembeddinglayeristorepresententitiesandrelationsinalow-dimensionalspacethatpreserves
+thesemanticandstructuralpropertiesoftheKG.Thisworkexploresmultipleapproachesthatincorporatetemporal
+informationinentityandrelationembeddings.Goeletal.(2020)followsTEEs,byembeddingentitiesandrelations
+inℝ𝑑.Entitiesareembeddedbyhavingaportionbeingstructurallydependentandaportionoftheembeddingistime
+dependentasfollows:theembedding𝐳𝜏 ofanentity𝑒isdefinedas
+𝑒
+{
+𝐚 [𝑛]𝜎(𝐰 [𝑛]𝜏+𝐛 [𝑛]) if1≤𝑛≤𝛾𝑑
+𝐳𝜏[𝑛]= 𝑒 𝑒 𝑒
+𝑒 𝐚 [𝑛] if𝛾𝑑 <𝑛≤𝑑
+𝑒
+where 𝐚 ∈ ℝ𝑑, 𝐰 ,𝐛 ∈ ℝ𝛾𝑑 are entity specific embeddings, 𝜎 is an activation function, 0 ≤ 𝛾 ≤ 1 is a hyper-
+𝑒 𝑒 𝑒
+parameterthatcontrolsthepercentageoftemporalfeatures.García-Duránetal.(2018)followsDIRbyincorporating
+temporal information in the relation embedding. This is done by extending a relation 𝑟 to a sequence 𝑟 , which
+𝑠𝑒𝑞
+contains𝑟alongasequencethatrepresentstime𝜏 asfollows:𝑟 = (𝑟,𝑇 ,𝑇 ,𝑇 ,𝑇 ,𝑇 ,𝑇 ,𝑇 ,𝑇 ),where
+𝑠𝑒𝑞 1𝑦 2𝑦 3𝑦 4𝑦 1𝑚 2𝑚 1𝑑 2𝑑
+thesuffixes𝑦,𝑚,and𝑑 indicatewhetherthedigitcorrespondstotheyear,month,ordayinformation.Let𝐫 ∈ ℝ𝑑
+𝑠𝑒𝑞
+betheembeddingof𝑟 .Inordertoobtain𝐫 eachtokenofthesequence𝑟 isfirstmappedtoitscorresponding
+𝑠𝑒𝑞 𝑠𝑒𝑞 𝑠𝑒𝑞
+𝑑-dimensionalembeddingandtheresultingsequenceofembeddingsusedasinputtotheLSTM.𝐫 ispresentedby
+𝑠𝑒𝑞
+thelasthiddenstateoftheLSTM.Morerecently,Xuetal.(2020b)proposedTero,anapproachthatusesthecomplex
+embeddingspace.Complexspaceapproacheshaveachievedstate-of-the-artperformanceinTKGembedding.InTero
+eachelementofatriple(ℎ,𝑟,𝑡,𝜏)isrepresentedbyacomplexvector𝐡,𝐫,𝐭,𝜏 ∈ ℂ𝑑.Toobtaintime-awareheadand
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 7 of 16
+
+========== PAGE 8 ==========
+
+tailrepresentationsTerousestheHamiltonianproduct:
+𝐳𝜏 =𝐡◦𝜏 ;𝐳𝜏 =𝐭◦𝜏 (3)
+ℎ 𝑡
+3.2.2. Scoringfunction
+Theobjectiveofascorefunctionistoquantifythelikelihoodoftwoentitiesbeinglinkedviaarelation.Thereare
+multipleclassesofscoringfunctionsintheliteraturethatachievethat:mainlywehavedistance-basedandsemantic
+scoring functions. Distance-based scoring functions evaluate the plausibility of a triple by measuring the distance
+between transformed entity embeddings in the vector space. The goal is to make the embeddings of related entities
+closetoeachotherafterapplyingarelationtransformation.Examplesofdistance-basedmodelsincludeTransEandits
+variants.Semanticscoringfunctionsevaluatetheplausibilityofatriplebyusinginteractionsorsimilaritiesbetweenthe
+embeddingsoftheentitiesandtherelation.Thesefunctionsofteninvolvemultiplicativeoradditiveinteractionsamong
+theembeddings.ExamplesincludeDistMult,ComplEx,andRESCAL.Inourcase,wechooseascoringfunctionfor
+eachclass:TransEisdistance-basedwhileDistMultissemantic.
+Thepreviouslypresentedtemporalembeddingsofrelationsandentitiesareusedindifferentscoringfunctionsto
+calculate the likelihood of a fact. These scoring functions are an extension of the TransE Bordes et al. (2013) and
+the DistMult Yang et al. (2015) scoring function, which can be described as follows for a fact (ℎ,𝑟,𝑡) 𝑓(ℎ,𝑟,𝑡) =
+|| 𝐡+𝐫−𝐭 || 2 and𝑓(ℎ,𝑟,𝑡) = 𝐡⊤⋅(𝐫⊙𝐭)respectivelywhere𝐡,𝐫,𝐭 ∈ ℝ𝑑 areembeddingsofℎ,𝑟,and𝑡respectively.
+2
+Weexperimentedwiththefollowingscoringfunctions:let𝐳𝜏 bethetemporalembeddingofanentity𝑒attime𝜏,𝐫 is
+𝑒
+thestaticembeddingofrelation𝑟,𝐫 isthedynamicembeddingofrelation𝑟,𝐡and𝐭 arestaticembeddingsofℎand𝑡
+𝜏
+respectively.
+• DE-TransEGoeletal.(2020):
+𝑓(ℎ,𝑟,𝑡,𝜏)=|| 𝐳
+ℎ
+𝜏 +𝐫−𝐳
+𝑡
+𝜏
+||
+2
+2
+(4)
+• DE-DistMultGoeletal.(2020):
+𝑓(ℎ,𝑟,𝑡,𝜏)=(𝐳𝜏)⊤⋅(𝐫⊙𝐳𝜏) (5)
+ℎ 𝑡
+• TA-TransEGarcía-Duránetal.(2018):
+𝑓(ℎ,𝑟,𝑡,𝜏)=|| 𝐡+𝐫
+𝑠𝑒𝑞
+−𝐭
+||
+2
+2
+(6)
+• TA-DistMultGarcía-Duránetal.(2018):
+𝑓(ℎ,𝑟,𝑡,𝜏)=(𝐡)⊤⋅(𝐫 ⊙𝐭) (7)
+𝑠𝑒𝑞
+• TeroXuetal.(2020b):
+𝑓(ℎ,𝑟,𝑡,𝜏)=∥𝐳𝜏 +𝐫−𝐳̄𝜏 ∥ (8)
+ℎ 𝑡
+where⋅isthedotproductand⊙istheelement-wiseproduct.𝐳̄ istheconjugateof𝐳∈ℂ𝑑.
+3.2.3. Trainingobjective
+WetrainedthepreviouslymentionedmodelsusingtheAdamoptimizer,tominimizethetripletloss:
+= ∑ ∑ max { 0,𝛼−𝑓(ℎ,𝑟,𝑡,𝜏)+𝑓(ℎ′,𝑟′,𝑡′,𝜏) } (9)
+(ℎ,𝑟,𝑡,𝜏)∈ (ℎ′,𝑟′,𝑡′,𝜏′)∈Neg(ℎ,𝑟,𝑡,𝜏,,𝑛)
+with 𝛼 is the margin hyperparameter, Neg is the negative sampling function, which generates 𝑛 negative for each
+quadruple (ℎ,𝑟,𝑡,𝜏) ∈ . In our experiments, we employed a random uniform negative sampling strategy where
+eithertheheadorthetailofafactisreplacedwitharandomentitytogeneratearansomfactBordesetal.(2013).
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 8 of 16
+
+========== PAGE 9 ==========
+
+3.2.4. Evaluationmetrics
+Aftertrainingthemodelusingthetrainingobjective,themodelneedstobeadequatelyevaluatedonthetemporal
+linkpredictiontask.InordertodosoweuseexistingmetricsfromliteratureGoeletal.(2020).Foraadynamicfact
+(ℎ,𝑟,𝑡,𝜏)fromthetestset wecreatetwoqueries:1-(ℎ,𝑟,?,𝜏)and2-(?,𝑟,𝑡,𝜏).Forthefirstquery,werankallthe
+𝑡𝑒𝑠𝑡
+entitiesusingthescoringfunction.Foreachquadruple(ℎ,𝑟,𝑡,𝜏),wefirsttake(?,𝑟,𝑡,𝜏)asthequeryandobtainthe
+filteredrankonthehead:
+rank =|{ 𝑒∈ ∶(𝑓(𝑒,𝑟,𝑡,𝜏)≥𝑓(ℎ,𝑟,𝑡,𝜏))∧((𝑒,𝑟,𝑡,𝜏)∉ ∪ ) }|+1
+ℎ | 𝑡𝑟𝑎𝑖𝑛 𝑣𝑎𝑙 |
+| |
+Next,wetake(ℎ,𝑟,?,𝜏))asthequeryandobtainthefilteredrankonthetail:
+rank =|{ 𝑒∈ ∶(𝑓(ℎ,𝑟,𝑒,𝜏)≥𝑓(ℎ,𝑟,𝑡,𝜏))∧((ℎ,𝑟,𝑒,𝜏)∉ ∪ ) }|+1
+𝑡 | 𝑡𝑟𝑎𝑖𝑛 𝑣𝑎𝑙 |
+| |
+Thefollowingmetricsarecomputedfromboththeheadandtailranksonallquadruples:(i)Meanreciprocalranking
+(MRR):
+( )
+1 ∑ 1 1
+𝑀𝑅𝑅= +
+2|  𝑡𝑒𝑠𝑡| (ℎ,𝑟,𝑡,𝜏)∈
+𝑡𝑒𝑠𝑡
+rank ℎ rank 𝑡
+.(ii)𝐻@𝑘:ratioofranksnolargerthan𝑘,i.e.,
+𝐻@𝑘= 1 ∑ ( 𝕀(rank ≤𝑘)+𝕀(rank ≤𝑘) )
+2|  𝑡𝑒𝑠𝑡| (ℎ,𝑟,𝑡,𝜏)∈
+𝑡𝑒𝑠𝑡
+ℎ 𝑡
+where𝕀(𝑎)=1if𝑎istrue,otherwise0.(iii)𝑀𝑅:meanrank:
+𝑀𝑅=
+1 ∑ (rank +rank)
+2|  𝑡𝑒𝑠𝑡| (ℎ,𝑟,𝑡,𝜏)∈
+𝑡𝑒𝑠𝑡
+ℎ 𝑡
+Thelargerthe𝑀𝑅𝑅or𝐻@𝑘,thebettertheembedding.Thesmallerthe𝑀𝑅,thebettertheembedding.
+4. Results
+4.1. Implementationdetails
+We conducted experiments on four 12GB GPUs. The code that we implemented is based on the TorchKGE
+library, which we adapted to accommodate temporal knowledge graphs. We were motivated to implement our
+version since the original implementations for the models were "prohibitively" slow. We made this library publicly
+availableathttps://github.com/BahajAdil/TempTorchKGE.Inaddition,thesourcecodeisavailableathttps:
+//shorturl.at/divxC,whichispartofthelargerJobEdprojecthttps://github.com/BahajAdil/JobEd.
+4.2. ExperimentalSetup
+The aim is to compare the performances of different scoring functions on the T-JobEdKG knowledge graph for
+thetaskoftemporallinkprediction.Weconductedagridsearchusingmultiplehyperparameters.Forthetwomodels,
+thefollowinghyper-parameterspaceswereused:learningrate:(0.01,0.001,0.0001),numberofnegativesperpositive
+example:(10,30,40),margin:(1,5,10,20),embeddingdimension:(50,100,150,200).Wefixedthebatchsizeto2000.
+Fordiachronicembeddings,weexperimentedwithtworatiosfortemporalrepresentation(0.1,0.2).
+4.3. PerformanceAnalysis
+Tables 2 and 3 show the performance of different models on the task of temporal link prediction and the best-
+performinghyperparameters.TAmodelshaveacompatibleperformancewitheachotherinthesamewayDEmodels
+have, demonstrating the limited advantage of changing the scoring function on this task. DistMult improved upon
+theperformanceofTransEinTAandDEsettings.TheTAmodelfamilyoutperformedDEmodelfamily.Thebest-
+performingmodelinTA-DistMult.WethinkthatvariousfactorsexplainwhyTAisbetterthanDEeventhoughDEis
+themorerecentmodelandperformsbetterthanTAinvariousbenchmarkdatasets.Inwhatfollowswegivethesefacts
+andourinterpretation:
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 9 of 16
+
+========== PAGE 10 ==========
+
+Model Hit@1 hit@3 hit@10 MRR
+DE-DistMult 54.82 70.54 91.37 65.79
+DE-TransE 48.49 58.30 71.40 56.07
+TA-TransE 61.26 79.56 90.08 71.65
+Tero 48.15 49.53 50.82 49.17
+TA-DistMult 61.77 84.53 95.08 74.20
+Table 2
+The evaluation metrics of the best performing models (%).
+Model lr emb_dim margin n_neg s_rep_ratio
+DE-DistMult 0.0010 100 1 10 0.1
+DE-TransE 0.0001 100 1 40 0.1
+TA-DistMult 0.0010 50 1 10 -
+Tero 0.001 200 10 100
+TA-TransE 0.0010 50 20 30 -
+Table 3
+Theoptimalhyperparametersforthedifferentmodels.lristhelearningrate,emb_dimistheembeddingdimension,n_neg
+is the number of negative examples per positive, s_rep_ratio is the ratio of temporal features.
+• Time-awareentityvs.relationembedding:TAincorporatesthetimeelementintherelationtohaveatime-aware
+relationembedding.DEandTeroincorporatethetimeelementintheheadandtailentitiestohavetime-aware
+headandtailembedding.Consequently,TAmodelsrelationschangewithtimewhileDEandTeromodelthe
+changes of entities’ semantics with time. Our task is related to job/skill demand and not some task where the
+meaning/semanticsofskillsoranyotherentitychange(jobtransitioning,skillrepurposingetc).Thisexplains
+whyTAmodelsperformedsignificantlybetterinthistask.
+• Model complexity: TA models have a much higher computational complexity than DE models. In DE, time-
+awareentityembeddingsarecreatedasafunctionoftherawtimestamps.Atthesametime,TAembedseach
+elementofthetimestampintoalowdimensionalrepresentationspacewhichisthenfedtoanLSTM(givingit
+evenmoreweights).Giventheknownphenomenonofbias-variancetrade-offandsinceTAmodelscontainmore
+variancetheytendtobemoreadeptforlargerTKGs(morebias),whileDEmodelsandTeroaremoreadequate
+forsparserandsmallerTKGs.
+• Real embedding space vs. complex embedding space: Another distinctive characteristic along which we can
+comparetheresultsistheembeddingspace.TheTeromodelrepresentsembeddingsinthecomplexspacewhile
+DE and TA models represent their entities and relations in the real space. From the results, it seems that real
+embeddingspacegivesbetterresults.Thismaybeattributedtotherotationoperationsperformedinthecomplex
+space, which can "overshoot" entity representations in a denser representation space, resulting in entangled
+representations.ThisisexactlythecaseofourKG,whichiscomposedofalargeramountoffacts,entitiesand
+relationsthanthestandardbenchmarks.
+4.4. ScalabilityandConvergenceSpeed
+ToembedourknowledgegraphweuseaframeworkthatweimplementedcalledTempTorckKGE10,whichisan
+adaptation of TorchKGE Boschin (2020) for temporal knowledge graphs. TempTorckKGE takes advantage of bulk
+matrixoperationsinsteadofsingletripleoperationstocalculatethescores,whichmakesitsignificantlymoreefficient
+thantheoriginalimplementationsofthemodelsthatweusedandothermorerecentmodels(e.g.TeRoXuetal.(2020b),
+AtiseXuetal.(2019)).
+10https://github.com/BahajAdil/TempTorchKGE
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 10 of 16
+
+========== PAGE 11 ==========
+
+4.5. Casestudyofrelationinference
+Toevaluatetheinferencecapabilitiesofthemodelonunseenjob-skillpairswegeneratedallpossiblefactsbetween
+skillsandspecificjobtitles,thenweremovedfromthosefactsallthefactsthatwereseenduringtraining.Timerange
+wasaddedtotheresultingfactsandfedtoTA-DistMulttoobtainfactualityscores.Tovisualizethesescoresdistinctively
+wefocusedonafewskillsinfigures4,5,6,7.
+Figures4and5showcasethetemporalevolutionoftheskills"dataanalysis"and"Java"respectivelyoveraspecified
+timeperiod(fromJanuary1,2010,toJanuary1,2025).Wecalculateeachdatapointbyaveragingalltheskillscores
+atacertaintimestamp.Theplotsdisplaythetemporalevolutionoftheaveragescoreforthe"dataanalysis"and"Java"
+skills.Thex-axisrepresentsthedate(timestampsgeneratedquarterlybetween2010and2025),andthey-axisshows
+theaveragescore,whichindicatesthestrengthorrelevanceofthe"dataanalysis"and"Java"skillsinrelationtothe
+selectedjobtitleovertime.Theseplotshelptrackhowthesetwoskillsevolveinimportanceordemandovertheyears,
+accordingtothemodel’sscores.Thelineshowsatemporaltrend,whichmayrevealperiodsofincreasedordecreased
+importance. A highlighted range, from January 1, 2023, to January 1, 2025, is framed in red. This showcases the
+inference of our model on unseen timestamps. We see that the skill of data analysis is highly sought after in 2023
+however,itstartstoseeadeclinein2024.Javaontheotherhandcontinuedtoseeadeclinesince2022.
+Wealsoplottheinferredscoresofskillsofthejob"ProductionLeader"throughouttheyearsinFigure6.Cooler
+colorsrepresentlowervaluesofthescoreaveragesThissignalsaregionofminimaloccurrenceandrelevance.Warmer
+colours represent higher values of the score averages indicating a high-importance region of the skill at a certain
+timestamp.Weseethatskillssuchasteamwork(travaild’équipe)havebeenconsistentlyhighfrom2011until2024.
+Other skills like risk management (gérer less risques) started being less sought after in 2023. The job "Consulting
+EngineerinITmanagement"(Figure7)isstartingtofocuslesson"managementsystems"(systèmedegestion)starting
+31-01-2023.
+Figure 4: Temporal evolution of the "data analysis" skill for the job "Consulting Engineer in IT Management". The red
+square showcases the prediction of our model for the time range between 01-01-2023 and 01-01-2025.
+4.6. Hyperparameteranalysis
+In this section, we explore the effects of different hyperparameter settings on the different models. Figures 8, 9
+and10showhowmodelsperformonaverageunderdifferentsettingsofnegativeexamples,batchsizeandembedding
+dimensionrespectively.Weobservethatahighernumberofnegativeexamplesgenerallyincreasestheperformance
+of the models. This can be attributed to the fact that negative examples play a role in regularisation and hence can
+reduce overfitting and improve generalization. Increasing the batch size also increases the performance of various
+models. Batch size also regularizes by counteracting the inherent variance of the models through the incorporation
+ofmorebias.Wenoticethatincreasingtheembeddingdimensiongenerallyincreasestheperformancebutnottothe
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 11 of 16
+
+========== PAGE 12 ==========
+
+Figure 5: Temporal evolution of the "Java" skill for the job "Consulting Engineer in IT Management". The red square
+showcases the prediction of our model for the time range between 01-01-2023 and 01-01-2025
+Figure 6: Heatmap showcasing the top skills for the job "Production Leader" and their level of importance through the
+years.
+sameextentasthenumberofnegativeexamplesandthebatchsize.Thisshowsthatnegativesamplingandbatchsize
+significantlyinfluencemodelperformancecomparedtotheembeddingdimension.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 12 of 16
+
+========== PAGE 13 ==========
+
+Figure 7: Heatmap showcasing the top skills for the job "Consulting Engineer in IT Management" and their level of
+importance through the years.
+TA-TransE
+TA-DistMult
+DE-TransE
+DE-DistMult
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7
+eman_ledom
+0.571214
+0.358579
+0.315019
+0.584757
+0.423241
+0.474673
+n_neg
+0.223915 10
+0.223418 30
+0.210534
+40
+0.500902
+0.49191
+0.461515
+Figure 8: The average filtered MRR performance of different models on the test set using various numbers of negative
+examples (n_neg).
+5. Discussion
+Inthispaper,weusetemporalknowledgegraphembeddingstopredictskilldemandintheMoroccanjobmarket.
+Weformulatetheskillneedpredictionproblemasalinkforecastingproblem.Weexperimentwithseveraltemporal
+KG embedding models to achieve this task based on diachronic embeddings (DE models) and LSTM (TA models).
+WehypothesisethattheperformanceoftheTAmodelsisbetterthantheDEmodelsduetothesizeandcompleteness
+oftheKG.Infact,theTAapproachencodeseachelementofthe𝐫 inorderandfeedittoanLSTMtoobtain𝐫 as
+𝑠𝑒𝑞 𝑠𝑒𝑞
+opposedtoDEwhichsplitstheembeddingofentitiestocontaintemporalandstructuralinformation.Consequently,
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 13 of 16
+
+========== PAGE 14 ==========
+
+TA-TransE
+TA-DistMult
+DE-TransE
+DE-DistMult
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7
+eman_ledom
+b_size
+0.373684 2000
+0.31259 4000
+0.500334
+0.422867
+0.234735
+0.207396
+0.529618
+0.453239
+Figure 9: The average filtered MRR performance of different models on the test set using various batch sizes (b_size).
+TA-TransE
+TA-DistMult
+DE-TransE
+DE-DistMult
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7
+eman_ledom
+0.431666 emb_dim
+0.363985 50
+0.313576
+100
+150
+0.474781
+0.464717
+0.443174
+0.225926
+0.222814
+0.213998
+0.490076
+0.496998
+0.480327
+Figure10:TheaveragefilteredMRRperformanceofdifferentmodelsonthetestsetusingvariousbatchsizes(emb_dim).
+TAhasasignificantlyhighernumberofparameterswhichmaycauseoverfittingespeciallyinsmallerKGs.Inourcase,
+JobEDKGisendowedwithsignificantrichnessintermsofconcepts,concepttypesandfacts,whichmadeitsuitable
+formodellingusinganoverparameterizedmodel(i.e.TA).Thisphenomenonisconsistentlymeasuredandexplored
+inmachinelearningliteratureandiscalledthebias-variancetradeoffBriscoeandFeldman(2011)
+Thepipelineproposedinthispaperholdspotentialvaluefororganizationsleveragingcurrentskillsdataforimplicit
+forecasting. Many educational institutions, including community colleges and universities, use labour market data
+providers like LinkedIn Talent Insights 11 to shape their course selections and curricula. Subscribers could gain
+advantagesifthesedataprovidersintegrateforecastingcapabilitiesintotheirservices.
+Other organizations such as the National Center for O*NET Development, responsible for the U.S. Department
+of Labor-sponsored Occupational Information Network (O*NET) 12, ROME 13 and ESCO 14, all of which compile
+occupationprofiles.Whiletheseorganisationsalreadycollaboratewithdataproviderstomonitorjobpostingdatafor
+11https://business.linkedin.com/talent-solutions/talent-insights
+12https://www.onetonline.org/
+13https://www.francetravail.fr/employeur/vos-recrutements/le-rome-et-les-fiches-metiers.html
+14https://esco.ec.europa.eu/en
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 14 of 16
+
+========== PAGE 15 ==========
+
+recentchangesinskilldemand,forecastsdemonstratedinthispapercouldofferearlywarningsbeforeskilldemand
+reachesacriticalthreshold.
+Similarly, businesses operating in rapidly evolving technology sectors could find value in a skills forecasting
+pipeline.Tomaintainarelevantworkforce,thesecompaniesoftengrapplewithdecidingwhethertolayoffexisting
+workersandhirenewonesortoinvestinreskillingtheircurrentemployees.Layoffscanbechallengingforthoselosing
+their jobs and detrimental to the morale of remaining employees, while hiring new workers incurs significant costs.
+Reskilling, on the other hand, demands time, which companies often perceive as a luxury. Forecasts could provide
+a time buffer for reskilling, enhancing workers’ well-being and improving labour market efficiency by preserving
+establishedemployer-employeematches.
+6. LimitationsandFutureDirections
+While this study provides valuable insights into using temporal KG embeddings for skill demand forecasting,
+severallimitationsshouldbeconsideredwheninterpretingtheresults.Inwhatfollowswegivealistoflimitationsand
+prospectivefutureworktomitigatethem:
+• Advancedscoringfunctions:Ourworkdoesn’texploreotherscoringfunctionsotherthanTransEandDistMult.
+Thischoicewasfurthermotivatedbythecomputationalcomplexityofthemoresophisticatedapproachesand
+the fact that the TA models gave satisfactory results that surpass what’s generally acceptable in literature by
+publicbenchmarksasagoodperformance.Infuturework,weplanonexploringmoresophisticatedapproaches
+totemporalKGEtodesignatemporalKGEmodelthat’sadaptedtojobskillforecasting.
+• Traditional time series: Incorporating time series data would also be an interesting direction to explore. We
+intendonanextensionofthisapproachthatincorporatestemporalKGembeddingwithtraditionalforecasting
+to solve some traditional forecasting limitations, in this case, a comparison with other traditional forecasting
+approacheswillbeconducted.
+• Open-worldextension:ThisworkisthefirstexplorationoftheapplicabilityoftemporalKGembeddinginjob
+skillforecasting.Consequently,welimitourproblemtoaclosedworldknowledgegraphwherewefocusona
+fixed set of skills and jobs and how they interact semantically (e.g. is this skill that was never linked to a job
+usefulforthisjob?)andtemporally(e.g.howisaskilldemandforajobevolvewithtime?).However,weintend
+toexplorethefeasibilityofworkinginanopenworldknowledgegraphShiandWeninger(2018)wherewecan
+encounter unseen entities (jobs, skills, recruiters, sectors etc) and unseen relations among them or with seen
+entitiesduringtraining.
+• Real-worldintegration:Integratingourmodelintoreal-worldapplications,suchaslabourmarketforecasting
+andeducationalcurriculumdesign,presentsseveraltechnicalandoperationalchallenges.Onthetechnicalside,
+issueslikedatainteroperability,scalability,andreal-timeperformancemustbeaddressedtoensurethemodel
+functionseffectivelywithdiverseandlarge-scaledatasources.Operationally,themodelwouldneedtobetailored
+to specific domain requirements, such as adapting to evolving labour market trends and aligning educational
+curricula with industry standards. Although this study focuses on validating the model within the JobEdKG
+dataset, future research will explore these integration challenges, aiming to optimize the model for practical
+deploymentindynamicenvironments.
+7. Conclusion
+Skill mismatch poses a significant challenge, adversely affecting recent graduates and, by extension, the global
+economy.Ourapproachtoassociatingskillswithjobtitlesisframedasatemporallinkpredictionproblem.Totackle
+this,weemployanadvancedtemporalknowledgegraphembeddingmodelknownforitsproficiencyinlinkprediction.
+Utilizingthismodelallowsustodeducenewconnectionsbetweenentitieswithintheknowledgegraphandeventually
+mitigatetheskillsgap,whichcanhelpstudentsandworkerspursuetheirprofessionalpathways.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 15 of 16
+
+========== PAGE 16 ==========
+
+CRediTauthorshipcontributionstatement
+Yousra Fettach: Conceptualization, Software, Formal analysis, Investigation, Methodology, Writing - original
+draft.AdilBahaj:Software,Investigation,Methodology,Writing-originaldraft.MounirGhogho:Conceptualization,
+Formalanalysis,Projectadministration,Supervision,Validation,Writing-review&editing.
+DeclarationofCompetingInterest
+Theauthorsdeclarethattheyhavenoknowncompetingfinancialinterestsorpersonalrelationshipsthatcouldhave
+appearedtoinfluencetheworkreportedinthispaper.
+References
+Bordes,A.,Usunier,N.,Garcia-Duran,A.,Weston,J.,andYakhnenko,O.(2013). Translatingembeddingsformodelingmulti-relationaldata.
+Advancesinneuralinformationprocessingsystems,26.
+Boschin,A.(2020).Torchkge:Knowledgegraphembeddinginpythonandpytorch.arXivpreprintarXiv:2009.02963.
+Briscoe,E.andFeldman,J.(2011).Conceptualcomplexityandthebias/variancetradeoff.Cognition,118(1):2–16.
+Cai,L.,Mao,X.,Zhou,Y.,Long,Z.,Wu,C.,andLan,M.(2024).Asurveyontemporalknowledgegraph:Representationlearningandapplications.
+arXivpreprintarXiv:2403.04782.
+Chan,A.P.,Chiang,Y.H.,Mak,S.W.,Choy,L.H.,andJames,M.(2006).Forecastingthedemandforconstructionskillsinhongkong.Construction
+Innovation,6(1):3–19.
+Chao,W.,Qiu,Z.,Wu,L.,Guo,Z.,Zheng,Z.,Zhu,H.,andLiu,H.(2024). Across-viewhierarchicalgraphlearninghypernetworkforskill
+demand-supplyjointprediction.arXivpreprintarXiv:2401.17838.
+Chen,K.,Wang,Y.,Li,Y.,andLi,A.(2022). Rotateqvs:Representingtemporalinformationasrotationsinquaternionvectorspacefortemporal
+knowledgegraphcompletion.arXivpreprintarXiv:2203.07993.
+Chen,X.,Qin,C.,Fang,C.,Wang,C.,Zhu,C.,Zhuang,F.,Zhu,H.,andXiong,H.(2024).Job-sdf:Amulti-granularitydatasetforjobskilldemand
+forecastingandbenchmarking.arXivpreprintarXiv:2406.11920.
+Dasgupta,S.S.,Ray,S.N.,andTalukdar,P.(2018).Hyte:Hyperplane-basedtemporallyawareknowledgegraphembedding.InProceedingsofthe
+2018conferenceonempiricalmethodsinnaturallanguageprocessing,pages2001–2011.
+Dawson,N.,Rizoiu,M.-A.,Johnston,B.,andWilliams,M.-A.(2020). Predictingskillshortagesinlabormarkets:Amachinelearningapproach.
+In2020IEEEInternationalConferenceonBigData(BigData),pages3052–3061.IEEE.
+deGroot,M.,Schutte,J.,andGraus,D.(2021).Jobposting-enrichedknowledgegraphforskills-basedmatching.arXivpreprintarXiv:2109.02554.
+Du,Z.,Qu,L.,Liang,Z.,Huang,K.,Cui,L.,andGao,Z.(2023).Imf:Interpretablemulti-hopforecastingontemporalknowledgegraphs.Entropy,
+25(4):666.
+Fettach,Y.,Bahaj,A.,andGhogho,M.(2024). Jobedkg:Anuncertainknowledgegraph-basedapproachforrecommendingonlinecoursesand
+predictingin-demandskillsbasedoncareerchoices.EngineeringApplicationsofArtificialIntelligence,131:107779.
+GarciadeMacedo,M.M.,Clarke,W.,Lucherini,E.,Baldwin,T.,QueirozNeto,D.,dePaula,R.A.,andDas,S.(2022). Practicalskillsdemand
+forecastingviarepresentationlearningoftemporaldynamics. InProceedingsofthe2022AAAI/ACMConferenceonAI,Ethics,andSociety,
+pages285–294.
+García-Durán,A.,Dumančić,S.,andNiepert,M.(2018). Learningsequenceencodersfortemporalknowledgegraphcompletion. InProceedings
+ofthe2018ConferenceonEmpiricalMethodsinNaturalLanguageProcessing,page4816–4821.
+Goel,R.,Kazemi,S.M.,Brubaker,M.,andPoupart,P.(2020). Diachronicembeddingfortemporalknowledgegraphcompletion. InProceedings
+oftheAAAIconferenceonartificialintelligence,volume34,pages3988–3995.
+Han,Z.,Zhang,G.,Ma,Y.,andTresp,V.(2021).Time-dependententityembeddingisnotallyouneed:Are-evaluationoftemporalknowledgegraph
+completionmodelsunderaunifiedframework.InProceedingsofthe2021ConferenceonEmpiricalMethodsinNaturalLanguageProcessing,
+pages8104–8118.
+Jaramillo,C.M.,Squires,P.,Kaufman,H.G.,DaSilva,A.M.,andTogelius,J.(2020). Wordembeddingforjobmarketspatialrepresentation:
+trackingchangesandpredictingskillsdemand.In2020IEEEInternationalConferenceonBigData(BigData),pages5713–5715.IEEE.
+Jia,S.,Liu,X.,Zhao,P.,Liu,C.,Sun,L.,andPeng,T.(2018). Representationofjob-skillinartificialintelligencewithknowledgegraphanalysis.
+In2018IEEEsymposiumonproductcomplianceengineering-asia(ISPCE-CN),pages1–6.IEEE.
+Kwak,N.,GarrettJr,W.A.,andBarone,S.(1977). Astochasticmodelofdemandforecastingfortechnicalmanpowerplanning. Management
+science,23(10):1089–1098.
+Lacroix, T., Obozinski, G., and Usunier, N. (2020). Tensor decompositions for temporal knowledge base completion. arXiv preprint
+arXiv:2004.04926.
+Leblay,J.andChekol,M.W.(2018). Derivingvaliditytimeinknowledgegraph. InCompanionProceedingsoftheTheWebConference2018,
+pages1771–1776.
+Liu,L.,Zhang,W.,Liu,J.,Shi,W.,andHuang,Y.(2021). Learningmulti-graphneuralnetworkfordata-drivenjobskillprediction. In2021
+InternationalJointConferenceonNeuralNetworks(IJCNN),pages1–8.IEEE.
+Luo,H.,Ma,S.,Selvaraj,A.J.B.,andSun,Y.(2019). Learningjobrepresentationusingdirectedgraphembedding. InProceedingsofthe1st
+InternationalWorkshoponDeepLearningPracticeforHigh-DimensionalSparseData,pages1–5.
+Navarro,G.(2001).Aguidedtourtoapproximatestringmatching.ACMcomputingsurveys(CSUR),33(1):31–88.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 16 of 16
+
+========== PAGE 17 ==========
+
+Shi,B.andWeninger,T.(2018). Open-worldknowledgegraphcompletion. InProceedingsoftheAAAIconferenceonartificialintelligence,
+volume32.
+Sibarani,E.M.andScerri,S.(2020). Scodis:Jobadvert-derivedtimeseriesforhigh-demandskillsetdiscoveryandprediction. InInternational
+ConferenceonDatabaseandExpertSystemsApplications,pages366–381.Springer.
+Vaidya,D.M.andDhruv,A.J.(2021). Data-sciencetopredictentrepreneurialskillsbasedonprofession. In2021InternationalConferenceon
+ArtificialIntelligenceandMachineVision(AIMV),pages1–5.IEEE.
+Wang,J.,Zhang,W.,Chen,X.,Lei,J.,andLai,X.(2020). 3drte:3drotationembeddingintemporalknowledgegraph. IEEEAccess,8:207515–
+207523.
+Wang,Q.,Mao,Z.,Wang,B.,andGuo,L.(2017). Knowledgegraphembedding:Asurveyofapproachesandapplications. IEEEtransactionson
+knowledgeanddataengineering,29(12):2724–2743.
+Ward,D.(1996).Workforcedemandforecastingtechniques.HumanResourcePlanning,19(1):54–56.
+Wolf,V.,Neubürger,F.,andLanwehr,R.(2023). Generatingsyntheticdataforbetterpredictionmodelinginskilldemandforecasting. In2023
+IEEEWorldConferenceonAppliedIntelligenceandComputing(AIC),pages313–318.IEEE.
+Woolard,I.,Kneebone,P.,andLee,D.(2003). Forecastingthedemandforscarceskills,2001-2006. Humanresourcesdevelopmentreview,pages
+458–474.
+Xu,C.,Nayyeri,M.,Alkhoury,F.,Yazdi,H.,andLehmann,J.(2020a). Temporalknowledgegraphcompletionbasedontimeseriesgaussian
+embedding.InInternationalSemanticWebConference,pages654–671.Springer.
+Xu,C.,Nayyeri,M.,Alkhoury,F.,Yazdi,H.S.,andLehmann,J.(2019). Temporalknowledgegraphembeddingmodelbasedonadditivetime
+seriesdecomposition.arXivpreprintarXiv:1911.07893.
+Xu,C.,Nayyeri,M.,Alkhoury,F.,Yazdi,H.S.,andLehmann,J.(2020b). Tero:Atime-awareknowledgegraphembeddingviatemporalrotation.
+arXivpreprintarXiv:2010.01029.
+Yang,B.,Yih,S.W.-t.,He,X.,Gao,J.,andDeng,L.(2015). Embeddingentitiesandrelationsforlearningandinferenceinknowledgebases. In
+ProceedingsoftheInternationalConferenceonLearningRepresentations(ICLR).
+Yazdanian,R.,Davis,R.L.,Guo,X.,Lim,F.,Dillenbourg,P.,andKan,M.-Y.(2022). Ontheradar:Predictingnear-futuresurgesinskills’hiring
+demandtoprovideearlywarningtoeducators.ComputersandEducation:ArtificialIntelligence,3:100043.
+Y. Fettach et al.: PreprintsubmittedtoElsevier Page 17 of 16
