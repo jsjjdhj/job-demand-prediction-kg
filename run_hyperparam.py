@@ -21,6 +21,7 @@ import matplotlib.pyplot as plt
 from data_gen import load_or_generate, time_split, START_DATE, END_DATE
 from models import build_model
 from training import make_signals, build_filter_index, train_epoch, evaluate
+from utils import get_device
 
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 FIG_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "figures")
@@ -114,7 +115,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--epochs", type=int, default=3)
     ap.add_argument("--subset", type=int, default=150000)
+    ap.add_argument("--device", type=str, default=None,
+                    help="cpu | cuda | auto (default: auto, prefer GPU)")
     args = ap.parse_args()
+
+    device = args.device if args.device and args.device.lower() != "auto" else get_device()
+    print(f"[main] device = {device}", flush=True)
 
     quads, etypes, tranges, rel2id, id2rel, meta = load_or_generate(seed=42, verbose=False)
     train, val, test = time_split(quads, etypes)
@@ -125,19 +131,19 @@ def main():
 
     print("\n=== Fig 8: number of negative examples ===", flush=True)
     r8 = run_axis("n_neg", MODEL_ORDER, lambda m: [{"n_neg": n} for n in N_NEGS],
-                  args.epochs, args.subset, fi, train, val, n_ent, n_rel, td)
+                  args.epochs, args.subset, fi, train, val, n_ent, n_rel, td, device=device)
     plot_axis("n_neg", r8, N_NEGS, "number of negatives (n_neg)", "fig8_n_neg.png")
 
     print("\n=== Fig 9: batch size ===", flush=True)
     r9 = run_axis("batch_size", MODEL_ORDER,
                   lambda m: [{"batch_size": b, "n_neg": BASE[m]["n_neg"]} for b in B_SIZES],
-                  args.epochs, args.subset, fi, train, val, n_ent, n_rel, td)
+                  args.epochs, args.subset, fi, train, val, n_ent, n_rel, td, device=device)
     plot_axis("batch_size", r9, B_SIZES, "batch size", "fig9_batch_size.png")
 
     print("\n=== Fig 10: embedding dimension ===", flush=True)
     r10 = run_axis("emb_dim", MODEL_ORDER,
                    lambda m: [{"emb_dim": d} for d in EMB_DIMS],
-                   args.epochs, args.subset, fi, train, val, n_ent, n_rel, td)
+                   args.epochs, args.subset, fi, train, val, n_ent, n_rel, td, device=device)
     plot_axis("emb_dim", r10, EMB_DIMS, "embedding dimension", "fig10_emb_dim.png")
     print("\nhyperparameter analysis done ->", FIG_DIR)
 

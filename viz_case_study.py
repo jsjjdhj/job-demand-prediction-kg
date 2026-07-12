@@ -24,7 +24,7 @@ from data_gen import (load_or_generate, time_split, START_DATE, END_DATE,
                       SKILL_POOL, DOMAINS, _skill_name)
 from utils import (load_trained_model, score_over_time, setup_chinese_font,
                     resolve_skill_id_by_name, resolve_job_id_by_domain,
-                    quarterly_timestamps)
+                    quarterly_timestamps, get_device)
 
 setup_chinese_font()
 
@@ -95,7 +95,7 @@ def plot_top_skills_heatmap(dates, all_skill_scores, job_name, top_k=15, ax=None
 
 
 def main():
-    device = "cpu"
+    device = get_device()
     print("loading data...", flush=True)
     quads, etypes, tranges, rel2id, id2rel, meta = load_or_generate(seed=42, verbose=False)
     train, val, test = time_split(quads, etypes)

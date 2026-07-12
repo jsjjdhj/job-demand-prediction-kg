@@ -21,7 +21,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 from utils import (load_trained_model, score_over_time as score_over_time_shared,
-                   setup_chinese_font, resolve_skill_id_by_name)
+                   setup_chinese_font, resolve_skill_id_by_name, get_device)
 
 # 中文字体
 setup_chinese_font()
@@ -57,7 +57,7 @@ def year_of_ts(ts_idx):
 # 主分析
 # ---------------------------------------------------------------------------
 def main():
-    device = "cpu"
+    device = get_device()
     print("=" * 72)
     print("训练数据时间内（2005-11 ~ 2019-01）演化分析")
     print("  · 软件开发工程师岗位（software_dev 域）")

@@ -1,0 +1,103 @@
+######################################################################
+# 中文新兴信息岗位数据集 — 全流程训练与 2026 预测
+# 复用原项目 src/models.py + src/training.py
+######################################################################
+
+======================================================================
+Stage 1: 加载中文新兴信息岗位 TKG
+======================================================================
+[1.1] 四元组: (11644, 4)  实体: 803  关系: 12
+[1.2] 时间范围: 2020-01-01 ~ 2025-12-31 (TOTAL_DAYS=2191)
+[1.3] domain_of: 723  named_skill_map: 661
+
+======================================================================
+Stage 2: 时间切分 (train<2024 / val=2024 / test=2025)
+======================================================================
+[2.1] train=7800  val=1829  test=2015
+
+构建 filter index (train+val)...
+  filter index: 0s (tail keys=5278)
+
+----------------------------------------------------------------------
+Stage 3: 训练 TA-DistMult
+----------------------------------------------------------------------
+[3.1] params={'lr': 0.001, 'emb_dim': 50, 'margin': 1, 'n_neg': 10, 'gamma_ratio': 0.1} epochs=6 batch=2000
+  epoch  1/6: loss=1.0000 (1s)
+  epoch  2/6: loss=0.9997 val_MRR=0.0186 val_H@10=0.0364 (1s)
+  epoch  3/6: loss=0.9994 (1s)
+  epoch  4/6: loss=0.9988 val_MRR=0.0432 val_H@10=0.0809 (1s)
+  epoch  5/6: loss=0.9977 (1s)
+  epoch  6/6: loss=0.9955 val_MRR=0.0849 val_H@10=0.1646 (1s)
+[3.2] 评估 test (best epoch 6)...
+[3.3] TA-DistMult test: MRR=0.0930 H@1=0.0409 H@10=0.1918 MR=176.6
+
+----------------------------------------------------------------------
+Stage 3: 训练 DE-DistMult
+----------------------------------------------------------------------
+[3.1] params={'lr': 0.001, 'emb_dim': 100, 'margin': 1, 'n_neg': 10, 'gamma_ratio': 0.1} epochs=6 batch=2000
+  epoch  1/6: loss=0.9997 (0s)
+  epoch  2/6: loss=0.9990 val_MRR=0.0230 val_H@10=0.0440 (0s)
+  epoch  3/6: loss=0.9982 (0s)
+  epoch  4/6: loss=0.9973 val_MRR=0.0659 val_H@10=0.1296 (0s)
+  epoch  5/6: loss=0.9963 (0s)
+  epoch  6/6: loss=0.9950 val_MRR=0.1364 val_H@10=0.2600 (0s)
+[3.2] 评估 test (best epoch 6)...
+[3.3] DE-DistMult test: MRR=0.1402 H@1=0.0712 H@10=0.2797 MR=136.1
+
+======================================================================
+Stage 4: 2026 年外推预测
+======================================================================
+[4.1] 目标技能=大模型微调 (id=401)
+[4.2] 目标岗位=大模型算法工程师 (id=10)
+[4.3] 2026 季度时间戳: [2192 2282 2373 2465] (超出训练范围 2191，外推预测)
+[4.4] 候选岗位=24  候选技能=661
+[4.5] 计算各岗位对目标技能的需求分数 (集成)...
+        #1 数据标注工程师 (data_ai) score=+1.7116
+        #2 提示词工程师 (data_ai) score=+1.6498
+        #3 推荐算法工程师 (data_ai) score=+1.2121
+        #4 大模型算法工程师 (data_ai) score=+1.0876
+        #5 安全分析师 (security) score=+0.8965
+        #6 数字孪生工程师 (engineering) score=+0.5524
+        #7 数据科学家 (data_ai) score=+0.5214
+        #8 隐私计算工程师 (security) score=+0.2355
+        #9 云原生开发工程师 (cloud_devops) score=+0.1638
+        #10 全栈开发工程师 (software_dev) score=+0.0906
+        #11 边缘计算工程师 (sysadmin_network) score=-0.0486
+        #12 计算机视觉工程师 (data_ai) score=-0.0508
+        #13 数据安全工程师 (security) score=-0.3852
+        #14 AIGC产品经理 (consulting) score=-0.4477
+        #15 知识图谱工程师 (data_ai) score=-0.4667
+        #16 AI训练师 (data_ai) score=-0.4946
+        #17 智能体开发工程师 (software_dev) score=-0.5233
+        #18 自然语言处理工程师 (data_ai) score=-0.5327
+        #19 低代码开发工程师 (software_dev) score=-0.6067
+        #20 元宇宙开发工程师 (software_dev) score=-0.6524
+[4.6] 计算目标岗位对各技能的需求分数 (集成)...
+        #1 TensorFlow (data_ai) score=+3.5430
+        #2 Agent开发 (data_ai) score=+2.8797
+        #3 强化学习 (data_ai) score=+2.5726
+        #4 低代码开发 (software_dev) score=+2.3330
+        #5 大模型微调 (data_ai) score=+2.1705
+        #6 渗透测试 (software_dev) score=+2.1176
+        #7 RPA开发 (software_dev) score=+1.9382
+        #8 AIGC产品 (software_dev) score=+1.8868
+        #9 AIGC (data_ai) score=+1.8111
+        #10 Transformer (data_ai) score=+1.6602
+        #11 微服务 (software_dev) score=+1.6487
+        #12 强化学习 (software_dev) score=+1.5955
+        #13 Rust (software_dev) score=+1.5936
+        #14 云原生 (cloud_devops) score=+1.5872
+        #15 自然语言处理 (software_dev) score=+1.5859
+        #16 自然语言处理 (software_dev) score=+1.5501
+        #17 联邦学习 (software_dev) score=+1.4942
+        #18 TensorFlow (software_dev) score=+1.4690
+        #19 自然语言处理 (data_ai) score=+1.4546
+        #20 分布式系统 (software_dev) score=+1.4416
+[4.7] 预测结果 -> D:\知识图谱\知识图谱实现新需求的预测\job-demand-prediction-kg\cn_data_test\results\predict_2026.json
+
+======================================================================
+Stage 5: 可视化图表
+======================================================================
+[5.1] D:\知识图谱\知识图谱实现新需求的预测\job-demand-prediction-kg\cn_data_test\figures\predict2026_top_jobs_for_skill.png
+[5.2] D:\知识图谱\知识图谱实现新需求的预测\job-demand-prediction-kg\cn_data_test\figures\predict2026_top_skills_for_job.png
+[5.3] D:\知识图谱\知识图谱实现新需求的预测\job-demand-prediction-kg\cn_data_test\figures\predict2026_skill_trend.png

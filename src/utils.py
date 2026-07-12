@@ -19,6 +19,18 @@ TOTAL_DAYS = (END_DATE - START_DATE).astype(int)
 
 
 # ---------------------------------------------------------------------------
+# 设备检测
+# ---------------------------------------------------------------------------
+def get_device(prefer_cuda=True):
+    """返回可用设备：安装了 CUDA 版 PyTorch 且有 GPU 时返回 'cuda'，否则 'cpu'。"""
+    if prefer_cuda and torch.cuda.is_available():
+        print(f"[device] using CUDA: {torch.cuda.get_device_name(0)}", flush=True)
+        return "cuda"
+    print("[device] using CPU (CUDA not available)", flush=True)
+    return "cpu"
+
+
+# ---------------------------------------------------------------------------
 # 模型加载
 # ---------------------------------------------------------------------------
 def load_trained_model(name, n_ent, n_rel, n_time, device="cpu"):

@@ -1,0 +1,105 @@
+{
+  "checks": [
+    {
+      "check": "实体ID从0连续到总数",
+      "passed": true,
+      "detail": "total=803"
+    },
+    {
+      "check": "head/tail ID 在 [0, n_entities)",
+      "passed": true,
+      "detail": "head[0,728] tail[0,802]"
+    },
+    {
+      "check": "relation ID 在 [0, 12)",
+      "passed": true,
+      "detail": "rel[0,11]"
+    },
+    {
+      "check": "timestamp_idx 在 [0, 2191]",
+      "passed": true,
+      "detail": "ts[1,2188] -> 2020-01-02 ~ 2025-12-28"
+    },
+    {
+      "check": "头尾实体类型约束",
+      "passed": true,
+      "detail": "全部匹配"
+    },
+    {
+      "check": "domain_of 已持久化",
+      "passed": true,
+      "detail": "723 条"
+    },
+    {
+      "check": "named_skill_map 已持久化",
+      "passed": true,
+      "detail": "661 条"
+    },
+    {
+      "check": "命名技能ID唯一",
+      "passed": true,
+      "detail": "661 唯一 / 661 总数"
+    },
+    {
+      "check": "招聘记录=600(每年100)",
+      "passed": true,
+      "detail": "600 条"
+    },
+    {
+      "check": "每年恰好100条",
+      "passed": true,
+      "detail": "{2020: 100, 2021: 100, 2022: 100, 2023: 100, 2024: 100, 2025: 100}"
+    },
+    {
+      "check": "时间切分 train(<2024)/val(2024)/test(2025)",
+      "passed": true,
+      "detail": "train=400 val=100 test=100"
+    }
+  ],
+  "n_pass": 11,
+  "n_fail": 0,
+  "year_counts": {
+    "2020": 100,
+    "2021": 100,
+    "2022": 100,
+    "2023": 100,
+    "2024": 100,
+    "2025": 100
+  },
+  "type_ranges": {
+    "job_title": [
+      0,
+      24
+    ],
+    "hard_skill": [
+      24,
+      685
+    ],
+    "soft_skill": [
+      685,
+      706
+    ],
+    "course": [
+      706,
+      729
+    ],
+    "location": [
+      729,
+      743
+    ],
+    "recruiter": [
+      743,
+      778
+    ],
+    "sector": [
+      778,
+      793
+    ],
+    "function": [
+      793,
+      803
+    ]
+  },
+  "total_entities": 803,
+  "total_quads": 11644
+}

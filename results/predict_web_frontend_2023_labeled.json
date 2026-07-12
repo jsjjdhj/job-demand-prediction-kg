@@ -1,0 +1,142 @@
+{
+  "task": "预测2023年web_frontend领域岗位需求Top20",
+  "target_year": 2023,
+  "target_domain": "web_frontend",
+  "metric": "技能需求强度(对所有hard_skill的requires分数总和, 季度平均, 集成)",
+  "models_used": [
+    "TA-DistMult",
+    "DE-DistMult"
+  ],
+  "timestamps_quarters": [
+    "2023-01-01",
+    "2023-04-01",
+    "2023-07-01",
+    "2023-10-01"
+  ],
+  "n_wf_jobs": 964,
+  "n_skills": 32824,
+  "top20_jobs": [
+    {
+      "rank": 1,
+      "job_id": 5727,
+      "score": 2.617800235748291,
+      "job_label": "job#5727 | 技能领域分布: web_frontend(49), security(5), marketing_comm(4), consulting(3)"
+    },
+    {
+      "rank": 2,
+      "job_id": 6737,
+      "score": 2.291883945465088,
+      "job_label": "job#6737 | 命名技能: web development(1)"
+    },
+    {
+      "rank": 3,
+      "job_id": 3216,
+      "score": 2.2606911659240723,
+      "job_label": "job#3216 | 技能领域分布: web_frontend(45), security(4), cloud_devops(3), management_finance(3)"
+    },
+    {
+      "rank": 4,
+      "job_id": 4257,
+      "score": 2.234915256500244,
+      "job_label": "job#4257 | 技能领域分布: web_frontend(50), data_ai(4), database(4), marketing_comm(3)"
+    },
+    {
+      "rank": 5,
+      "job_id": 6669,
+      "score": 2.1086699962615967,
+      "job_label": "job#6669 | 技能领域分布: web_frontend(46), software_dev(4), data_ai(3), sales_hr(3)"
+    },
+    {
+      "rank": 6,
+      "job_id": 1919,
+      "score": 2.080167293548584,
+      "job_label": "job#1919 | 技能领域分布: web_frontend(34), data_ai(4), database(3), security(3)"
+    },
+    {
+      "rank": 7,
+      "job_id": 4630,
+      "score": 1.998835802078247,
+      "job_label": "job#4630 | 命名技能: database administration(1)"
+    },
+    {
+      "rank": 8,
+      "job_id": 9011,
+      "score": 1.9365482330322266,
+      "job_label": "job#9011 | 技能领域分布: web_frontend(44), database(5), software_dev(5), data_ai(4)"
+    },
+    {
+      "rank": 9,
+      "job_id": 4436,
+      "score": 1.9205031394958496,
+      "job_label": "job#4436 | 技能领域分布: web_frontend(40), marketing_comm(4), cloud_devops(3), security(2)"
+    },
+    {
+      "rank": 10,
+      "job_id": 7797,
+      "score": 1.8789974451065063,
+      "job_label": "job#7797 | 技能领域分布: web_frontend(39), engineering(3), database(2), sales_hr(2)"
+    },
+    {
+      "rank": 11,
+      "job_id": 728,
+      "score": 1.8787223100662231,
+      "job_label": "job#728 | 技能领域分布: web_frontend(46), database(3), sales_hr(3), software_dev(2)"
+    },
+    {
+      "rank": 12,
+      "job_id": 3668,
+      "score": 1.8782932758331299,
+      "job_label": "job#3668 | 技能领域分布: web_frontend(49), software_dev(4), security(3), sysadmin_network(3)"
+    },
+    {
+      "rank": 13,
+      "job_id": 7339,
+      "score": 1.8544498682022095,
+      "job_label": "job#7339 | 技能领域分布: web_frontend(51), sales_hr(4), software_dev(3), security(3)"
+    },
+    {
+      "rank": 14,
+      "job_id": 5522,
+      "score": 1.8216028213500977,
+      "job_label": "job#5522 | 技能领域分布: web_frontend(43), cloud_devops(3), sales_hr(3), engineering(3)"
+    },
+    {
+      "rank": 15,
+      "job_id": 8472,
+      "score": 1.8109736442565918,
+      "job_label": "job#8472 | 命名技能: civil engineering(1)"
+    },
+    {
+      "rank": 16,
+      "job_id": 5305,
+      "score": 1.8022229671478271,
+      "job_label": "job#5305 | 技能领域分布: web_frontend(35), consulting(5), cloud_devops(4), management_finance(3)"
+    },
+    {
+      "rank": 17,
+      "job_id": 3552,
+      "score": 1.7974205017089844,
+      "job_label": "job#3552 | 命名技能: Vue(1)"
+    },
+    {
+      "rank": 18,
+      "job_id": 7132,
+      "score": 1.7721543312072754,
+      "job_label": "job#7132 | 技能领域分布: web_frontend(30), data_ai(3), software_dev(2), engineering(2)"
+    },
+    {
+      "rank": 19,
+      "job_id": 6160,
+      "score": 1.7694475650787354,
+      "job_label": "job#6160 | 技能领域分布: web_frontend(37), cloud_devops(4), sales_hr(3), data_ai(3)"
+    },
+    {
+      "rank": 20,
+      "job_id": 3913,
+      "score": 1.7447538375854492,
+      "job_label": "job#3913 | 命名技能: React(1)"
+    }
+  ],
+  "note": "2023超出训练数据时间范围(2005-2022)，分数为模型外推预测，用于趋势判断",
+  "note_with_labels": "job_label: 命名岗位显示真实名称; 其余显示 job#id + Top命名技能 或 技能领域分布"
+}

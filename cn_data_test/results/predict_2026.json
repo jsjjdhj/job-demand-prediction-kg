@@ -1,0 +1,4817 @@
+{
+  "target_year": 2026,
+  "target_skill": "大模型微调",
+  "target_skill_id": 401,
+  "target_job": "大模型算法工程师",
+  "target_job_id": 10,
+  "models_used": [
+    "TA-DistMult",
+    "DE-DistMult"
+  ],
+  "timestamps_quarters": [
+    "2026-01-01",
+    "2026-04-01",
+    "2026-07-01",
+    "2026-10-01"
+  ],
+  "method": "TA-DistMult + DE-DistMult 集成（z-score 归一化后取平均），与 predict_python_2026.py 一致；2026 超出训练范围(2020-2025)属外推预测",
+  "skill_A_target_skill_top_jobs": [
+    {
+      "rank": 1,
+      "job_id": 16,
+      "job_title": "数据标注工程师",
+      "domain": "data_ai",
+      "score": 1.7115724086761475
+    },
+    {
+      "rank": 2,
+      "job_id": 13,
+      "job_title": "提示词工程师",
+      "domain": "data_ai",
+      "score": 1.6498459577560425
+    },
+    {
+      "rank": 3,
+      "job_id": 12,
+      "job_title": "推荐算法工程师",
+      "domain": "data_ai",
+      "score": 1.212149739265442
+    },
+    {
+      "rank": 4,
+      "job_id": 10,
+      "job_title": "大模型算法工程师",
+      "domain": "data_ai",
+      "score": 1.087591290473938
+    },
+    {
+      "rank": 5,
+      "job_id": 11,
+      "job_title": "安全分析师",
+      "domain": "security",
+      "score": 0.8964752554893494
+    },
+    {
+      "rank": 6,
+      "job_id": 14,
+      "job_title": "数字孪生工程师",
+      "domain": "engineering",
+      "score": 0.552440345287323
+    },
+    {
+      "rank": 7,
+      "job_id": 17,
+      "job_title": "数据科学家",
+      "domain": "data_ai",
+      "score": 0.5214135646820068
+    },
+    {
+      "rank": 8,
+      "job_id": 23,
+      "job_title": "隐私计算工程师",
+      "domain": "security",
+      "score": 0.23549841344356537
+    },
+    {
+      "rank": 9,
+      "job_id": 5,
+      "job_title": "云原生开发工程师",
+      "domain": "cloud_devops",
+      "score": 0.16381877660751343
+    },
+    {
+      "rank": 10,
+      "job_id": 8,
+      "job_title": "全栈开发工程师",
+      "domain": "software_dev",
+      "score": 0.09062132239341736
+    },
+    {
+      "rank": 11,
+      "job_id": 22,
+      "job_title": "边缘计算工程师",
+      "domain": "sysadmin_network",
+      "score": -0.04855242371559143
+    },
+    {
+      "rank": 12,
+      "job_id": 21,
+      "job_title": "计算机视觉工程师",
+      "domain": "data_ai",
+      "score": -0.05083023011684418
+    },
+    {
+      "rank": 13,
+      "job_id": 15,
+      "job_title": "数据安全工程师",
+      "domain": "security",
+      "score": -0.38521450757980347
+    },
+    {
+      "rank": 14,
+      "job_id": 0,
+      "job_title": "AIGC产品经理",
+      "domain": "consulting",
+      "score": -0.44769880175590515
+    },
+    {
+      "rank": 15,
+      "job_id": 19,
+      "job_title": "知识图谱工程师",
+      "domain": "data_ai",
+      "score": -0.4667152762413025
+    },
+    {
+      "rank": 16,
+      "job_id": 1,
+      "job_title": "AI训练师",
+      "domain": "data_ai",
+      "score": -0.49461495876312256
+    },
+    {
+      "rank": 17,
+      "job_id": 18,
+      "job_title": "智能体开发工程师",
+      "domain": "software_dev",
+      "score": -0.5233252048492432
+    },
+    {
+      "rank": 18,
+      "job_id": 20,
+      "job_title": "自然语言处理工程师",
+      "domain": "data_ai",
+      "score": -0.5326803922653198
+    },
+    {
+      "rank": 19,
+      "job_id": 6,
+      "job_title": "低代码开发工程师",
+      "domain": "software_dev",
+      "score": -0.6066682934761047
+    },
+    {
+      "rank": 20,
+      "job_id": 7,
+      "job_title": "元宇宙开发工程师",
+      "domain": "software_dev",
+      "score": -0.6523545980453491
+    },
+    {
+      "rank": 21,
+      "job_id": 4,
+      "job_title": "RPA开发工程师",
+      "domain": "software_dev",
+      "score": -0.7581051588058472
+    },
+    {
+      "rank": 22,
+      "job_id": 2,
+      "job_title": "DevOps工程师",
+      "domain": "cloud_devops",
+      "score": -0.8742759823799133
+    },
+    {
+      "rank": 23,
+      "job_id": 9,
+      "job_title": "区块链开发工程师",
+      "domain": "software_dev",
+      "score": -1.1104986667633057
+    },
+    {
+      "rank": 24,
+      "job_id": 3,
+      "job_title": "MLOps工程师",
+      "domain": "cloud_devops",
+      "score": -1.1698927879333496
+    }
+  ],
+  "skill_B_target_job_top_skills": [
+    {
+      "rank": 1,
+      "skill_id": 288,
+      "skill": "TensorFlow",
+      "domain": "data_ai",
+      "score": 3.542998790740967
+    },
+    {
+      "rank": 2,
+      "skill_id": 62,
+      "skill": "Agent开发",
+      "domain": "data_ai",
+      "score": 2.879678726196289
+    },
+    {
+      "rank": 3,
+      "skill_id": 436,
+      "skill": "强化学习",
+      "domain": "data_ai",
+      "score": 2.5725855827331543
+    },
+    {
+      "rank": 4,
+      "skill_id": 342,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 2.3330283164978027
+    },
+    {
+      "rank": 5,
+      "skill_id": 401,
+      "skill": "大模型微调",
+      "domain": "data_ai",
+      "score": 2.170515537261963
+    },
+    {
+      "rank": 6,
+      "skill_id": 586,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 2.1175737380981445
+    },
+    {
+      "rank": 7,
+      "skill_id": 257,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 1.9382133483886719
+    },
+    {
+      "rank": 8,
+      "skill_id": 53,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": 1.8868122100830078
+    },
+    {
+      "rank": 9,
+      "skill_id": 24,
+      "skill": "AIGC",
+      "domain": "data_ai",
+      "score": 1.8111413717269897
+    },
+    {
+      "rank": 10,
+      "skill_id": 306,
+      "skill": "Transformer",
+      "domain": "data_ai",
+      "score": 1.6601545810699463
+    },
+    {
+      "rank": 11,
+      "skill_id": 453,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 1.6487441062927246
+    },
+    {
+      "rank": 12,
+      "skill_id": 444,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": 1.5955184698104858
+    },
+    {
+      "rank": 13,
+      "skill_id": 268,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 1.5936444997787476
+    },
+    {
+      "rank": 14,
+      "skill_id": 327,
+      "skill": "云原生",
+      "domain": "cloud_devops",
+      "score": 1.5871741771697998
+    },
+    {
+      "rank": 15,
+      "skill_id": 631,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": 1.5858728885650635
+    },
+    {
+      "rank": 16,
+      "skill_id": 634,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": 1.550055980682373
+    },
+    {
+      "rank": 17,
+      "skill_id": 615,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 1.494215726852417
+    },
+    {
+      "rank": 18,
+      "skill_id": 289,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": 1.46896231174469
+    },
+    {
+      "rank": 19,
+      "skill_id": 627,
+      "skill": "自然语言处理",
+      "domain": "data_ai",
+      "score": 1.454648733139038
+    },
+    {
+      "rank": 20,
+      "skill_id": 356,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 1.4416043758392334
+    },
+    {
+      "rank": 21,
+      "skill_id": 606,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 1.4300637245178223
+    },
+    {
+      "rank": 22,
+      "skill_id": 621,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": 1.4248263835906982
+    },
+    {
+      "rank": 23,
+      "skill_id": 111,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 1.3918251991271973
+    },
+    {
+      "rank": 24,
+      "skill_id": 515,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 1.3894412517547607
+    },
+    {
+      "rank": 25,
+      "skill_id": 613,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 1.3738834857940674
+    },
+    {
+      "rank": 26,
+      "skill_id": 673,
+      "skill": "隐私计算",
+      "domain": "security",
+      "score": 1.3718068599700928
+    },
+    {
+      "rank": 27,
+      "skill_id": 43,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 1.3714165687561035
+    },
+    {
+      "rank": 28,
+      "skill_id": 297,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": 1.3673744201660156
+    },
+    {
+      "rank": 29,
+      "skill_id": 548,
+      "skill": "机器学习",
+      "domain": "data_ai",
+      "score": 1.3512718677520752
+    },
+    {
+      "rank": 30,
+      "skill_id": 242,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 1.3093628883361816
+    },
+    {
+      "rank": 31,
+      "skill_id": 246,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 1.30263352394104
+    },
+    {
+      "rank": 32,
+      "skill_id": 188,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 1.291399359703064
+    },
+    {
+      "rank": 33,
+      "skill_id": 421,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": 1.2824575901031494
+    },
+    {
+      "rank": 34,
+      "skill_id": 243,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 1.2762068510055542
+    },
+    {
+      "rank": 35,
+      "skill_id": 70,
+      "skill": "AutoCAD",
+      "domain": "engineering",
+      "score": 1.2630443572998047
+    },
+    {
+      "rank": 36,
+      "skill_id": 42,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 1.240069031715393
+    },
+    {
+      "rank": 37,
+      "skill_id": 152,
+      "skill": "LangChain",
+      "domain": "data_ai",
+      "score": 1.2295801639556885
+    },
+    {
+      "rank": 38,
+      "skill_id": 611,
+      "skill": "联邦学习",
+      "domain": "security",
+      "score": 1.2235161066055298
+    },
+    {
+      "rank": 39,
+      "skill_id": 319,
+      "skill": "TypeScript",
+      "domain": "web_frontend",
+      "score": 1.2200202941894531
+    },
+    {
+      "rank": 40,
+      "skill_id": 558,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 1.209668517112732
+    },
+    {
+      "rank": 41,
+      "skill_id": 517,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 1.1748816967010498
+    },
+    {
+      "rank": 42,
+      "skill_id": 120,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 1.1554148197174072
+    },
+    {
+      "rank": 43,
+      "skill_id": 571,
+      "skill": "深度学习",
+      "domain": "data_ai",
+      "score": 1.1154699325561523
+    },
+    {
+      "rank": 44,
+      "skill_id": 128,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 1.0983322858810425
+    },
+    {
+      "rank": 45,
+      "skill_id": 410,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": 1.0927848815917969
+    },
+    {
+      "rank": 46,
+      "skill_id": 54,
+      "skill": "AIGC内容",
+      "domain": "marketing_comm",
+      "score": 1.0828897953033447
+    },
+    {
+      "rank": 47,
+      "skill_id": 376,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": 1.0508447885513306
+    },
+    {
+      "rank": 48,
+      "skill_id": 503,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": 1.0485948324203491
+    },
+    {
+      "rank": 49,
+      "skill_id": 84,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": 1.0431809425354004
+    },
+    {
+      "rank": 50,
+      "skill_id": 134,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 1.0370581150054932
+    },
+    {
+      "rank": 51,
+      "skill_id": 394,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": 1.0337374210357666
+    },
+    {
+      "rank": 52,
+      "skill_id": 232,
+      "skill": "RAG",
+      "domain": "data_ai",
+      "score": 1.0330731868743896
+    },
+    {
+      "rank": 53,
+      "skill_id": 492,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 1.0330665111541748
+    },
+    {
+      "rank": 54,
+      "skill_id": 155,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 1.0231742858886719
+    },
+    {
+      "rank": 55,
+      "skill_id": 352,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.9958915710449219
+    },
+    {
+      "rank": 56,
+      "skill_id": 56,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": 0.9606066346168518
+    },
+    {
+      "rank": 57,
+      "skill_id": 536,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.9515480995178223
+    },
+    {
+      "rank": 58,
+      "skill_id": 135,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.9492318630218506
+    },
+    {
+      "rank": 59,
+      "skill_id": 467,
+      "skill": "推荐算法",
+      "domain": "data_ai",
+      "score": 0.9491182565689087
+    },
+    {
+      "rank": 60,
+      "skill_id": 679,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": 0.9440454244613647
+    },
+    {
+      "rank": 61,
+      "skill_id": 389,
+      "skill": "变革管理",
+      "domain": "software_dev",
+      "score": 0.9366061091423035
+    },
+    {
+      "rank": 62,
+      "skill_id": 483,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.9365940093994141
+    },
+    {
+      "rank": 63,
+      "skill_id": 403,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": 0.9267073273658752
+    },
+    {
+      "rank": 64,
+      "skill_id": 267,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.9247225522994995
+    },
+    {
+      "rank": 65,
+      "skill_id": 563,
+      "skill": "流程优化",
+      "domain": "consulting",
+      "score": 0.9194071292877197
+    },
+    {
+      "rank": 66,
+      "skill_id": 370,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.9190004467964172
+    },
+    {
+      "rank": 67,
+      "skill_id": 472,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": 0.9164271354675293
+    },
+    {
+      "rank": 68,
+      "skill_id": 447,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": 0.9159883856773376
+    },
+    {
+      "rank": 69,
+      "skill_id": 384,
+      "skill": "华为云",
+      "domain": "software_dev",
+      "score": 0.9128966927528381
+    },
+    {
+      "rank": 70,
+      "skill_id": 498,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.908553957939148
+    },
+    {
+      "rank": 71,
+      "skill_id": 64,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": 0.9079933166503906
+    },
+    {
+      "rank": 72,
+      "skill_id": 609,
+      "skill": "网络运维",
+      "domain": "software_dev",
+      "score": 0.8981966972351074
+    },
+    {
+      "rank": 73,
+      "skill_id": 186,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.8820273876190186
+    },
+    {
+      "rank": 74,
+      "skill_id": 292,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": 0.8763524293899536
+    },
+    {
+      "rank": 75,
+      "skill_id": 193,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.8701300024986267
+    },
+    {
+      "rank": 76,
+      "skill_id": 580,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.8584643602371216
+    },
+    {
+      "rank": 77,
+      "skill_id": 39,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.8505080938339233
+    },
+    {
+      "rank": 78,
+      "skill_id": 506,
+      "skill": "数字营销",
+      "domain": "marketing_comm",
+      "score": 0.833220362663269
+    },
+    {
+      "rank": 79,
+      "skill_id": 38,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.8327634334564209
+    },
+    {
+      "rank": 80,
+      "skill_id": 355,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.8238809108734131
+    },
+    {
+      "rank": 81,
+      "skill_id": 626,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": 0.8210598230361938
+    },
+    {
+      "rank": 82,
+      "skill_id": 143,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.8167343735694885
+    },
+    {
+      "rank": 83,
+      "skill_id": 108,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.7921788096427917
+    },
+    {
+      "rank": 84,
+      "skill_id": 259,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.7852108478546143
+    },
+    {
+      "rank": 85,
+      "skill_id": 202,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": 0.7828398942947388
+    },
+    {
+      "rank": 86,
+      "skill_id": 238,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 0.7757397890090942
+    },
+    {
+      "rank": 87,
+      "skill_id": 478,
+      "skill": "提示词工程",
+      "domain": "data_ai",
+      "score": 0.7756185531616211
+    },
+    {
+      "rank": 88,
+      "skill_id": 505,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": 0.7747564911842346
+    },
+    {
+      "rank": 89,
+      "skill_id": 123,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 0.7699270248413086
+    },
+    {
+      "rank": 90,
+      "skill_id": 290,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": 0.769538164138794
+    },
+    {
+      "rank": 91,
+      "skill_id": 632,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": 0.7672081589698792
+    },
+    {
+      "rank": 92,
+      "skill_id": 169,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.7615037560462952
+    },
+    {
+      "rank": 93,
+      "skill_id": 177,
+      "skill": "MATLAB",
+      "domain": "software_dev",
+      "score": 0.7542015910148621
+    },
+    {
+      "rank": 94,
+      "skill_id": 184,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.752297043800354
+    },
+    {
+      "rank": 95,
+      "skill_id": 208,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": 0.7514285445213318
+    },
+    {
+      "rank": 96,
+      "skill_id": 512,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 0.7449124455451965
+    },
+    {
+      "rank": 97,
+      "skill_id": 460,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 0.7446699142456055
+    },
+    {
+      "rank": 98,
+      "skill_id": 442,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": 0.7441216111183167
+    },
+    {
+      "rank": 99,
+      "skill_id": 388,
+      "skill": "变革管理",
+      "domain": "software_dev",
+      "score": 0.7376689910888672
+    },
+    {
+      "rank": 100,
+      "skill_id": 199,
+      "skill": "PostgreSQL",
+      "domain": "database",
+      "score": 0.7329068183898926
+    },
+    {
+      "rank": 101,
+      "skill_id": 58,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": 0.7238969206809998
+    },
+    {
+      "rank": 102,
+      "skill_id": 653,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.7200695276260376
+    },
+    {
+      "rank": 103,
+      "skill_id": 224,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.7094017267227173
+    },
+    {
+      "rank": 104,
+      "skill_id": 431,
+      "skill": "工业互联网",
+      "domain": "software_dev",
+      "score": 0.7070540189743042
+    },
+    {
+      "rank": 105,
+      "skill_id": 85,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": 0.6875423192977905
+    },
+    {
+      "rank": 106,
+      "skill_id": 36,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.6846177577972412
+    },
+    {
+      "rank": 107,
+      "skill_id": 575,
+      "skill": "深度学习",
+      "domain": "software_dev",
+      "score": 0.6821436285972595
+    },
+    {
+      "rank": 108,
+      "skill_id": 67,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": 0.6803618669509888
+    },
+    {
+      "rank": 109,
+      "skill_id": 94,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": 0.6785785555839539
+    },
+    {
+      "rank": 110,
+      "skill_id": 66,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": 0.6769393086433411
+    },
+    {
+      "rank": 111,
+      "skill_id": 263,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.6757200956344604
+    },
+    {
+      "rank": 112,
+      "skill_id": 386,
+      "skill": "变革管理",
+      "domain": "software_dev",
+      "score": 0.6733343601226807
+    },
+    {
+      "rank": 113,
+      "skill_id": 643,
+      "skill": "计算机视觉",
+      "domain": "data_ai",
+      "score": 0.6623609662055969
+    },
+    {
+      "rank": 114,
+      "skill_id": 647,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.6585415601730347
+    },
+    {
+      "rank": 115,
+      "skill_id": 532,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.655959963798523
+    },
+    {
+      "rank": 116,
+      "skill_id": 574,
+      "skill": "深度学习",
+      "domain": "software_dev",
+      "score": 0.6498167514801025
+    },
+    {
+      "rank": 117,
+      "skill_id": 44,
+      "skill": "AIGC产品",
+      "domain": "consulting",
+      "score": 0.6490968465805054
+    },
+    {
+      "rank": 118,
+      "skill_id": 553,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.6483616232872009
+    },
+    {
+      "rank": 119,
+      "skill_id": 322,
+      "skill": "业务分析",
+      "domain": "consulting",
+      "score": 0.6483484506607056
+    },
+    {
+      "rank": 120,
+      "skill_id": 652,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.6397366523742676
+    },
+    {
+      "rank": 121,
+      "skill_id": 320,
+      "skill": "Vue",
+      "domain": "web_frontend",
+      "score": 0.62581467628479
+    },
+    {
+      "rank": 122,
+      "skill_id": 151,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": 0.61989825963974
+    },
+    {
+      "rank": 123,
+      "skill_id": 561,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.6190255880355835
+    },
+    {
+      "rank": 124,
+      "skill_id": 280,
+      "skill": "TCP/IP",
+      "domain": "sysadmin_network",
+      "score": 0.6030897498130798
+    },
+    {
+      "rank": 125,
+      "skill_id": 459,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 0.6006015539169312
+    },
+    {
+      "rank": 126,
+      "skill_id": 310,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.5900607109069824
+    },
+    {
+      "rank": 127,
+      "skill_id": 347,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 0.5856589078903198
+    },
+    {
+      "rank": 128,
+      "skill_id": 217,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.5815986394882202
+    },
+    {
+      "rank": 129,
+      "skill_id": 433,
+      "skill": "工业互联网",
+      "domain": "software_dev",
+      "score": 0.5773938894271851
+    },
+    {
+      "rank": 130,
+      "skill_id": 215,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.5699425339698792
+    },
+    {
+      "rank": 131,
+      "skill_id": 311,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.5619947910308838
+    },
+    {
+      "rank": 132,
+      "skill_id": 219,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.5615859031677246
+    },
+    {
+      "rank": 133,
+      "skill_id": 406,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": 0.5600587725639343
+    },
+    {
+      "rank": 134,
+      "skill_id": 221,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.5575540661811829
+    },
+    {
+      "rank": 135,
+      "skill_id": 683,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": 0.5541817545890808
+    },
+    {
+      "rank": 136,
+      "skill_id": 200,
+      "skill": "PyTorch",
+      "domain": "data_ai",
+      "score": 0.5507473349571228
+    },
+    {
+      "rank": 137,
+      "skill_id": 612,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 0.550004243850708
+    },
+    {
+      "rank": 138,
+      "skill_id": 528,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": 0.5487284660339355
+    },
+    {
+      "rank": 139,
+      "skill_id": 270,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.5350942015647888
+    },
+    {
+      "rank": 140,
+      "skill_id": 443,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": 0.5338183641433716
+    },
+    {
+      "rank": 141,
+      "skill_id": 521,
+      "skill": "数据标注",
+      "domain": "data_ai",
+      "score": 0.5263474583625793
+    },
+    {
+      "rank": 142,
+      "skill_id": 484,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.5177457928657532
+    },
+    {
+      "rank": 143,
+      "skill_id": 164,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.5159052610397339
+    },
+    {
+      "rank": 144,
+      "skill_id": 303,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": 0.5136688947677612
+    },
+    {
+      "rank": 145,
+      "skill_id": 333,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": 0.5071307420730591
+    },
+    {
+      "rank": 146,
+      "skill_id": 374,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": 0.5035716891288757
+    },
+    {
+      "rank": 147,
+      "skill_id": 551,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.5013260841369629
+    },
+    {
+      "rank": 148,
+      "skill_id": 470,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": 0.49231547117233276
+    },
+    {
+      "rank": 149,
+      "skill_id": 538,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.4910454750061035
+    },
+    {
+      "rank": 150,
+      "skill_id": 595,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 0.4886630177497864
+    },
+    {
+      "rank": 151,
+      "skill_id": 527,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": 0.48778074979782104
+    },
+    {
+      "rank": 152,
+      "skill_id": 107,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.47007861733436584
+    },
+    {
+      "rank": 153,
+      "skill_id": 278,
+      "skill": "SEO",
+      "domain": "marketing_comm",
+      "score": 0.46725279092788696
+    },
+    {
+      "rank": 154,
+      "skill_id": 214,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.467235803604126
+    },
+    {
+      "rank": 155,
+      "skill_id": 237,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 0.45902159810066223
+    },
+    {
+      "rank": 156,
+      "skill_id": 610,
+      "skill": "网络运维",
+      "domain": "software_dev",
+      "score": 0.45189493894577026
+    },
+    {
+      "rank": 157,
+      "skill_id": 315,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.45017319917678833
+    },
+    {
+      "rank": 158,
+      "skill_id": 276,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.4480733573436737
+    },
+    {
+      "rank": 159,
+      "skill_id": 172,
+      "skill": "Linux",
+      "domain": "software_dev",
+      "score": 0.4462338089942932
+    },
+    {
+      "rank": 160,
+      "skill_id": 65,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": 0.4384969472885132
+    },
+    {
+      "rank": 161,
+      "skill_id": 273,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.43760403990745544
+    },
+    {
+      "rank": 162,
+      "skill_id": 622,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": 0.42982521653175354
+    },
+    {
+      "rank": 163,
+      "skill_id": 591,
+      "skill": "知识图谱",
+      "domain": "data_ai",
+      "score": 0.42784586548805237
+    },
+    {
+      "rank": 164,
+      "skill_id": 88,
+      "skill": "Docker",
+      "domain": "cloud_devops",
+      "score": 0.4272502064704895
+    },
+    {
+      "rank": 165,
+      "skill_id": 296,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": 0.42525631189346313
+    },
+    {
+      "rank": 166,
+      "skill_id": 185,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.4215680956840515
+    },
+    {
+      "rank": 167,
+      "skill_id": 435,
+      "skill": "工业互联网",
+      "domain": "software_dev",
+      "score": 0.418213814496994
+    },
+    {
+      "rank": 168,
+      "skill_id": 141,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.4176442325115204
+    },
+    {
+      "rank": 169,
+      "skill_id": 578,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.4152372479438782
+    },
+    {
+      "rank": 170,
+      "skill_id": 648,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.41499805450439453
+    },
+    {
+      "rank": 171,
+      "skill_id": 33,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.41477811336517334
+    },
+    {
+      "rank": 172,
+      "skill_id": 572,
+      "skill": "深度学习",
+      "domain": "software_dev",
+      "score": 0.4119842052459717
+    },
+    {
+      "rank": 173,
+      "skill_id": 510,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 0.407742977142334
+    },
+    {
+      "rank": 174,
+      "skill_id": 519,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 0.4067274332046509
+    },
+    {
+      "rank": 175,
+      "skill_id": 308,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.4019518792629242
+    },
+    {
+      "rank": 176,
+      "skill_id": 313,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.4009881913661957
+    },
+    {
+      "rank": 177,
+      "skill_id": 373,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.397741436958313
+    },
+    {
+      "rank": 178,
+      "skill_id": 581,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.39716991782188416
+    },
+    {
+      "rank": 179,
+      "skill_id": 552,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.3966320753097534
+    },
+    {
+      "rank": 180,
+      "skill_id": 61,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": 0.39498451352119446
+    },
+    {
+      "rank": 181,
+      "skill_id": 579,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.39491915702819824
+    },
+    {
+      "rank": 182,
+      "skill_id": 312,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": 0.3855583071708679
+    },
+    {
+      "rank": 183,
+      "skill_id": 98,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": 0.3837181329727173
+    },
+    {
+      "rank": 184,
+      "skill_id": 203,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": 0.3836929202079773
+    },
+    {
+      "rank": 185,
+      "skill_id": 494,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.37851566076278687
+    },
+    {
+      "rank": 186,
+      "skill_id": 47,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": 0.3754473924636841
+    },
+    {
+      "rank": 187,
+      "skill_id": 402,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": 0.3717123568058014
+    },
+    {
+      "rank": 188,
+      "skill_id": 434,
+      "skill": "工业互联网",
+      "domain": "software_dev",
+      "score": 0.3681368827819824
+    },
+    {
+      "rank": 189,
+      "skill_id": 676,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": 0.36480408906936646
+    },
+    {
+      "rank": 190,
+      "skill_id": 446,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": 0.36299237608909607
+    },
+    {
+      "rank": 191,
+      "skill_id": 486,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.35634565353393555
+    },
+    {
+      "rank": 192,
+      "skill_id": 148,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": 0.3421892821788788
+    },
+    {
+      "rank": 193,
+      "skill_id": 157,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.34112605452537537
+    },
+    {
+      "rank": 194,
+      "skill_id": 119,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 0.339372843503952
+    },
+    {
+      "rank": 195,
+      "skill_id": 369,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.3385470509529114
+    },
+    {
+      "rank": 196,
+      "skill_id": 457,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 0.3374112546443939
+    },
+    {
+      "rank": 197,
+      "skill_id": 454,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 0.33504757285118103
+    },
+    {
+      "rank": 198,
+      "skill_id": 642,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": 0.3339006006717682
+    },
+    {
+      "rank": 199,
+      "skill_id": 192,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.33039289712905884
+    },
+    {
+      "rank": 200,
+      "skill_id": 353,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.3291225731372833
+    },
+    {
+      "rank": 201,
+      "skill_id": 391,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": 0.32268857955932617
+    },
+    {
+      "rank": 202,
+      "skill_id": 326,
+      "skill": "业务分析",
+      "domain": "software_dev",
+      "score": 0.3096602261066437
+    },
+    {
+      "rank": 203,
+      "skill_id": 603,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 0.3007768392562866
+    },
+    {
+      "rank": 204,
+      "skill_id": 359,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.29448461532592773
+    },
+    {
+      "rank": 205,
+      "skill_id": 497,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.2905998229980469
+    },
+    {
+      "rank": 206,
+      "skill_id": 585,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.288167804479599
+    },
+    {
+      "rank": 207,
+      "skill_id": 598,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 0.28196123242378235
+    },
+    {
+      "rank": 208,
+      "skill_id": 476,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": 0.27805301547050476
+    },
+    {
+      "rank": 209,
+      "skill_id": 616,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 0.27774497866630554
+    },
+    {
+      "rank": 210,
+      "skill_id": 360,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.27433380484580994
+    },
+    {
+      "rank": 211,
+      "skill_id": 357,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.2735345959663391
+    },
+    {
+      "rank": 212,
+      "skill_id": 57,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": 0.2700715959072113
+    },
+    {
+      "rank": 213,
+      "skill_id": 160,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.26779836416244507
+    },
+    {
+      "rank": 214,
+      "skill_id": 144,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.26669567823410034
+    },
+    {
+      "rank": 215,
+      "skill_id": 649,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.26373788714408875
+    },
+    {
+      "rank": 216,
+      "skill_id": 115,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.26019877195358276
+    },
+    {
+      "rank": 217,
+      "skill_id": 146,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": 0.25718557834625244
+    },
+    {
+      "rank": 218,
+      "skill_id": 228,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.25551438331604004
+    },
+    {
+      "rank": 219,
+      "skill_id": 103,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.2508698105812073
+    },
+    {
+      "rank": 220,
+      "skill_id": 213,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.24880094826221466
+    },
+    {
+      "rank": 221,
+      "skill_id": 262,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.24781359732151031
+    },
+    {
+      "rank": 222,
+      "skill_id": 106,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.2469446063041687
+    },
+    {
+      "rank": 223,
+      "skill_id": 73,
+      "skill": "AutoCAD",
+      "domain": "software_dev",
+      "score": 0.24683639407157898
+    },
+    {
+      "rank": 224,
+      "skill_id": 638,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": 0.24609196186065674
+    },
+    {
+      "rank": 225,
+      "skill_id": 197,
+      "skill": "MongoDB",
+      "domain": "database",
+      "score": 0.24531802535057068
+    },
+    {
+      "rank": 226,
+      "skill_id": 671,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": 0.24288901686668396
+    },
+    {
+      "rank": 227,
+      "skill_id": 299,
+      "skill": "Terraform",
+      "domain": "cloud_devops",
+      "score": 0.24031409621238708
+    },
+    {
+      "rank": 228,
+      "skill_id": 89,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": 0.23830392956733704
+    },
+    {
+      "rank": 229,
+      "skill_id": 142,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.23623688519001007
+    },
+    {
+      "rank": 230,
+      "skill_id": 227,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.22752949595451355
+    },
+    {
+      "rank": 231,
+      "skill_id": 651,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": 0.22585834562778473
+    },
+    {
+      "rank": 232,
+      "skill_id": 301,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": 0.22081586718559265
+    },
+    {
+      "rank": 233,
+      "skill_id": 130,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 0.2207120805978775
+    },
+    {
+      "rank": 234,
+      "skill_id": 425,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": 0.2204708456993103
+    },
+    {
+      "rank": 235,
+      "skill_id": 618,
+      "skill": "腾讯云",
+      "domain": "cloud_devops",
+      "score": 0.2203553318977356
+    },
+    {
+      "rank": 236,
+      "skill_id": 122,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 0.21694445610046387
+    },
+    {
+      "rank": 237,
+      "skill_id": 345,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 0.2162986695766449
+    },
+    {
+      "rank": 238,
+      "skill_id": 670,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": 0.2162783145904541
+    },
+    {
+      "rank": 239,
+      "skill_id": 533,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.2161257117986679
+    },
+    {
+      "rank": 240,
+      "skill_id": 302,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": 0.2103557139635086
+    },
+    {
+      "rank": 241,
+      "skill_id": 254,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.21006695926189423
+    },
+    {
+      "rank": 242,
+      "skill_id": 422,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": 0.20971724390983582
+    },
+    {
+      "rank": 243,
+      "skill_id": 544,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.20877555012702942
+    },
+    {
+      "rank": 244,
+      "skill_id": 363,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.2076999545097351
+    },
+    {
+      "rank": 245,
+      "skill_id": 287,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": 0.20396487414836884
+    },
+    {
+      "rank": 246,
+      "skill_id": 348,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 0.2032347321510315
+    },
+    {
+      "rank": 247,
+      "skill_id": 624,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": 0.1991548240184784
+    },
+    {
+      "rank": 248,
+      "skill_id": 511,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 0.1960926055908203
+    },
+    {
+      "rank": 249,
+      "skill_id": 323,
+      "skill": "业务分析",
+      "domain": "software_dev",
+      "score": 0.19509506225585938
+    },
+    {
+      "rank": 250,
+      "skill_id": 576,
+      "skill": "深度学习",
+      "domain": "software_dev",
+      "score": 0.1905852109193802
+    },
+    {
+      "rank": 251,
+      "skill_id": 396,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": 0.18413099646568298
+    },
+    {
+      "rank": 252,
+      "skill_id": 241,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 0.17961913347244263
+    },
+    {
+      "rank": 253,
+      "skill_id": 380,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": 0.17079666256904602
+    },
+    {
+      "rank": 254,
+      "skill_id": 149,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": 0.16939319670200348
+    },
+    {
+      "rank": 255,
+      "skill_id": 234,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 0.16095706820487976
+    },
+    {
+      "rank": 256,
+      "skill_id": 231,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.15739426016807556
+    },
+    {
+      "rank": 257,
+      "skill_id": 539,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.15566951036453247
+    },
+    {
+      "rank": 258,
+      "skill_id": 99,
+      "skill": "ERP",
+      "domain": "management_finance",
+      "score": 0.15358799695968628
+    },
+    {
+      "rank": 259,
+      "skill_id": 555,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.14666688442230225
+    },
+    {
+      "rank": 260,
+      "skill_id": 168,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.14582768082618713
+    },
+    {
+      "rank": 261,
+      "skill_id": 496,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.14581350982189178
+    },
+    {
+      "rank": 262,
+      "skill_id": 189,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.14314833283424377
+    },
+    {
+      "rank": 263,
+      "skill_id": 540,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.14133857190608978
+    },
+    {
+      "rank": 264,
+      "skill_id": 167,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.13702698051929474
+    },
+    {
+      "rank": 265,
+      "skill_id": 171,
+      "skill": "Linux",
+      "domain": "software_dev",
+      "score": 0.13400736451148987
+    },
+    {
+      "rank": 266,
+      "skill_id": 367,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.12941136956214905
+    },
+    {
+      "rank": 267,
+      "skill_id": 170,
+      "skill": "Linux",
+      "domain": "sysadmin_network",
+      "score": 0.12745113670825958
+    },
+    {
+      "rank": 268,
+      "skill_id": 161,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": 0.12714937329292297
+    },
+    {
+      "rank": 269,
+      "skill_id": 455,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": 0.1261092722415924
+    },
+    {
+      "rank": 270,
+      "skill_id": 129,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": 0.12395179271697998
+    },
+    {
+      "rank": 271,
+      "skill_id": 523,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": 0.11654329299926758
+    },
+    {
+      "rank": 272,
+      "skill_id": 35,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.11621162295341492
+    },
+    {
+      "rank": 273,
+      "skill_id": 251,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.11284910142421722
+    },
+    {
+      "rank": 274,
+      "skill_id": 682,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": 0.11006695032119751
+    },
+    {
+      "rank": 275,
+      "skill_id": 587,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": 0.10854427516460419
+    },
+    {
+      "rank": 276,
+      "skill_id": 614,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 0.10784793645143509
+    },
+    {
+      "rank": 277,
+      "skill_id": 489,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.10553139448165894
+    },
+    {
+      "rank": 278,
+      "skill_id": 46,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": 0.10372665524482727
+    },
+    {
+      "rank": 279,
+      "skill_id": 490,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.1032329797744751
+    },
+    {
+      "rank": 280,
+      "skill_id": 382,
+      "skill": "华为云",
+      "domain": "cloud_devops",
+      "score": 0.10113054513931274
+    },
+    {
+      "rank": 281,
+      "skill_id": 329,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": 0.10022429376840591
+    },
+    {
+      "rank": 282,
+      "skill_id": 617,
+      "skill": "联邦学习",
+      "domain": "software_dev",
+      "score": 0.09104254841804504
+    },
+    {
+      "rank": 283,
+      "skill_id": 137,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.08744892477989197
+    },
+    {
+      "rank": 284,
+      "skill_id": 68,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": 0.08205819129943848
+    },
+    {
+      "rank": 285,
+      "skill_id": 664,
+      "skill": "阿里云",
+      "domain": "cloud_devops",
+      "score": 0.08069033920764923
+    },
+    {
+      "rank": 286,
+      "skill_id": 368,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": 0.0806725025177002
+    },
+    {
+      "rank": 287,
+      "skill_id": 420,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": 0.08033417165279388
+    },
+    {
+      "rank": 288,
+      "skill_id": 210,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": 0.07636209577322006
+    },
+    {
+      "rank": 289,
+      "skill_id": 534,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.07308271527290344
+    },
+    {
+      "rank": 290,
+      "skill_id": 481,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.07101447880268097
+    },
+    {
+      "rank": 291,
+      "skill_id": 562,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": 0.0675065815448761
+    },
+    {
+      "rank": 292,
+      "skill_id": 40,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.06679588556289673
+    },
+    {
+      "rank": 293,
+      "skill_id": 390,
+      "skill": "向量数据库",
+      "domain": "data_ai",
+      "score": 0.06612935662269592
+    },
+    {
+      "rank": 294,
+      "skill_id": 430,
+      "skill": "工业互联网",
+      "domain": "engineering",
+      "score": 0.06470900028944016
+    },
+    {
+      "rank": 295,
+      "skill_id": 344,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 0.06467081606388092
+    },
+    {
+      "rank": 296,
+      "skill_id": 473,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": 0.06346733868122101
+    },
+    {
+      "rank": 297,
+      "skill_id": 235,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": 0.06290516257286072
+    },
+    {
+      "rank": 298,
+      "skill_id": 488,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.06243728846311569
+    },
+    {
+      "rank": 299,
+      "skill_id": 331,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": 0.05993574857711792
+    },
+    {
+      "rank": 300,
+      "skill_id": 461,
+      "skill": "战略规划",
+      "domain": "consulting",
+      "score": 0.05915728211402893
+    },
+    {
+      "rank": 301,
+      "skill_id": 25,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": 0.056481748819351196
+    },
+    {
+      "rank": 302,
+      "skill_id": 593,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 0.05620574951171875
+    },
+    {
+      "rank": 303,
+      "skill_id": 662,
+      "skill": "边缘计算",
+      "domain": "software_dev",
+      "score": 0.054669737815856934
+    },
+    {
+      "rank": 304,
+      "skill_id": 260,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": 0.05323968827724457
+    },
+    {
+      "rank": 305,
+      "skill_id": 601,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": 0.051361873745918274
+    },
+    {
+      "rank": 306,
+      "skill_id": 274,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.05113518238067627
+    },
+    {
+      "rank": 307,
+      "skill_id": 501,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": 0.048768989741802216
+    },
+    {
+      "rank": 308,
+      "skill_id": 335,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": 0.04574626684188843
+    },
+    {
+      "rank": 309,
+      "skill_id": 86,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": 0.04260367155075073
+    },
+    {
+      "rank": 310,
+      "skill_id": 500,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": 0.04195950925350189
+    },
+    {
+      "rank": 311,
+      "skill_id": 535,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": 0.04015064239501953
+    },
+    {
+      "rank": 312,
+      "skill_id": 495,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": 0.04006241261959076
+    },
+    {
+      "rank": 313,
+      "skill_id": 393,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": 0.038061439990997314
+    },
+    {
+      "rank": 314,
+      "skill_id": 225,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.03450094908475876
+    },
+    {
+      "rank": 315,
+      "skill_id": 105,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": 0.029498964548110962
+    },
+    {
+      "rank": 316,
+      "skill_id": 409,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": 0.029223382472991943
+    },
+    {
+      "rank": 317,
+      "skill_id": 218,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": 0.026461482048034668
+    },
+    {
+      "rank": 318,
+      "skill_id": 271,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": 0.02312055230140686
+    },
+    {
+      "rank": 319,
+      "skill_id": 150,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": 0.02109198272228241
+    },
+    {
+      "rank": 320,
+      "skill_id": 514,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": 0.01922377198934555
+    },
+    {
+      "rank": 321,
+      "skill_id": 190,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": 0.019174814224243164
+    },
+    {
+      "rank": 322,
+      "skill_id": 395,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": 0.015572473406791687
+    },
+    {
+      "rank": 323,
+      "skill_id": 423,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": 0.008537307381629944
+    },
+    {
+      "rank": 324,
+      "skill_id": 48,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": 0.003704249858856201
+    },
+    {
+      "rank": 325,
+      "skill_id": 138,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": 0.0027787089347839355
+    },
+    {
+      "rank": 326,
+      "skill_id": 437,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.0009010378271341324
+    },
+    {
+      "rank": 327,
+      "skill_id": 125,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.0010390281677246094
+    },
+    {
+      "rank": 328,
+      "skill_id": 524,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": -0.0027670711278915405
+    },
+    {
+      "rank": 329,
+      "skill_id": 525,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": -0.006213996559381485
+    },
+    {
+      "rank": 330,
+      "skill_id": 463,
+      "skill": "战略规划",
+      "domain": "software_dev",
+      "score": -0.018820688128471375
+    },
+    {
+      "rank": 331,
+      "skill_id": 415,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.01939140260219574
+    },
+    {
+      "rank": 332,
+      "skill_id": 321,
+      "skill": "Web3",
+      "domain": "web_frontend",
+      "score": -0.02129201591014862
+    },
+    {
+      "rank": 333,
+      "skill_id": 378,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": -0.021433241665363312
+    },
+    {
+      "rank": 334,
+      "skill_id": 448,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.023048460483551025
+    },
+    {
+      "rank": 335,
+      "skill_id": 31,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.024543091654777527
+    },
+    {
+      "rank": 336,
+      "skill_id": 405,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.025106966495513916
+    },
+    {
+      "rank": 337,
+      "skill_id": 343,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -0.02665860950946808
+    },
+    {
+      "rank": 338,
+      "skill_id": 399,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": -0.030199259519577026
+    },
+    {
+      "rank": 339,
+      "skill_id": 244,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.03221815824508667
+    },
+    {
+      "rank": 340,
+      "skill_id": 182,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -0.03255206346511841
+    },
+    {
+      "rank": 341,
+      "skill_id": 428,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -0.03310805559158325
+    },
+    {
+      "rank": 342,
+      "skill_id": 520,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.03502857685089111
+    },
+    {
+      "rank": 343,
+      "skill_id": 635,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.03551188111305237
+    },
+    {
+      "rank": 344,
+      "skill_id": 174,
+      "skill": "Linux",
+      "domain": "software_dev",
+      "score": -0.036558911204338074
+    },
+    {
+      "rank": 345,
+      "skill_id": 180,
+      "skill": "MATLAB",
+      "domain": "software_dev",
+      "score": -0.045435208827257156
+    },
+    {
+      "rank": 346,
+      "skill_id": 469,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -0.04641623795032501
+    },
+    {
+      "rank": 347,
+      "skill_id": 176,
+      "skill": "MATLAB",
+      "domain": "engineering",
+      "score": -0.05104014277458191
+    },
+    {
+      "rank": 348,
+      "skill_id": 416,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.05450233817100525
+    },
+    {
+      "rank": 349,
+      "skill_id": 644,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.05470538139343262
+    },
+    {
+      "rank": 350,
+      "skill_id": 104,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.06293691694736481
+    },
+    {
+      "rank": 351,
+      "skill_id": 445,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.06927530467510223
+    },
+    {
+      "rank": 352,
+      "skill_id": 663,
+      "skill": "销售",
+      "domain": "sales_hr",
+      "score": -0.06985464692115784
+    },
+    {
+      "rank": 353,
+      "skill_id": 522,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": -0.07318946719169617
+    },
+    {
+      "rank": 354,
+      "skill_id": 639,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.07540440559387207
+    },
+    {
+      "rank": 355,
+      "skill_id": 594,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.07886946201324463
+    },
+    {
+      "rank": 356,
+      "skill_id": 330,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": -0.07901215553283691
+    },
+    {
+      "rank": 357,
+      "skill_id": 159,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.08115822076797485
+    },
+    {
+      "rank": 358,
+      "skill_id": 162,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.08306249976158142
+    },
+    {
+      "rank": 359,
+      "skill_id": 291,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": -0.08688424527645111
+    },
+    {
+      "rank": 360,
+      "skill_id": 206,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.09241361916065216
+    },
+    {
+      "rank": 361,
+      "skill_id": 623,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": -0.09671008586883545
+    },
+    {
+      "rank": 362,
+      "skill_id": 284,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -0.09783411026000977
+    },
+    {
+      "rank": 363,
+      "skill_id": 114,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.09993791580200195
+    },
+    {
+      "rank": 364,
+      "skill_id": 124,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.1009676456451416
+    },
+    {
+      "rank": 365,
+      "skill_id": 427,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -0.10246296226978302
+    },
+    {
+      "rank": 366,
+      "skill_id": 178,
+      "skill": "MATLAB",
+      "domain": "software_dev",
+      "score": -0.10292929410934448
+    },
+    {
+      "rank": 367,
+      "skill_id": 140,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": -0.10862579941749573
+    },
+    {
+      "rank": 368,
+      "skill_id": 577,
+      "skill": "渗透测试",
+      "domain": "security",
+      "score": -0.10911217331886292
+    },
+    {
+      "rank": 369,
+      "skill_id": 198,
+      "skill": "MySQL",
+      "domain": "database",
+      "score": -0.11276789009571075
+    },
+    {
+      "rank": 370,
+      "skill_id": 658,
+      "skill": "边缘计算",
+      "domain": "sysadmin_network",
+      "score": -0.1136864423751831
+    },
+    {
+      "rank": 371,
+      "skill_id": 565,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.12141063809394836
+    },
+    {
+      "rank": 372,
+      "skill_id": 74,
+      "skill": "AutoCAD",
+      "domain": "software_dev",
+      "score": -0.12271412461996078
+    },
+    {
+      "rank": 373,
+      "skill_id": 596,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.12466788291931152
+    },
+    {
+      "rank": 374,
+      "skill_id": 113,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.12687987089157104
+    },
+    {
+      "rank": 375,
+      "skill_id": 258,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.13180819153785706
+    },
+    {
+      "rank": 376,
+      "skill_id": 253,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.13204747438430786
+    },
+    {
+      "rank": 377,
+      "skill_id": 220,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.13969461619853973
+    },
+    {
+      "rank": 378,
+      "skill_id": 204,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.14029547572135925
+    },
+    {
+      "rank": 379,
+      "skill_id": 236,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.1440536379814148
+    },
+    {
+      "rank": 380,
+      "skill_id": 80,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.14423984289169312
+    },
+    {
+      "rank": 381,
+      "skill_id": 69,
+      "skill": "Agile",
+      "domain": "management_finance",
+      "score": -0.14464563131332397
+    },
+    {
+      "rank": 382,
+      "skill_id": 566,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.14571520686149597
+    },
+    {
+      "rank": 383,
+      "skill_id": 645,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.147076815366745
+    },
+    {
+      "rank": 384,
+      "skill_id": 51,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": -0.14881038665771484
+    },
+    {
+      "rank": 385,
+      "skill_id": 412,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.1515374332666397
+    },
+    {
+      "rank": 386,
+      "skill_id": 37,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.15200674533843994
+    },
+    {
+      "rank": 387,
+      "skill_id": 245,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.1543332040309906
+    },
+    {
+      "rank": 388,
+      "skill_id": 100,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.1584128737449646
+    },
+    {
+      "rank": 389,
+      "skill_id": 493,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.15939033031463623
+    },
+    {
+      "rank": 390,
+      "skill_id": 211,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.16622549295425415
+    },
+    {
+      "rank": 391,
+      "skill_id": 518,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.1663457602262497
+    },
+    {
+      "rank": 392,
+      "skill_id": 633,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.17077431082725525
+    },
+    {
+      "rank": 393,
+      "skill_id": 34,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.17264121770858765
+    },
+    {
+      "rank": 394,
+      "skill_id": 209,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.1737998127937317
+    },
+    {
+      "rank": 395,
+      "skill_id": 451,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -0.17689062654972076
+    },
+    {
+      "rank": 396,
+      "skill_id": 600,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.1780441701412201
+    },
+    {
+      "rank": 397,
+      "skill_id": 305,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": -0.18126779794692993
+    },
+    {
+      "rank": 398,
+      "skill_id": 543,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.18203404545783997
+    },
+    {
+      "rank": 399,
+      "skill_id": 32,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.18376585841178894
+    },
+    {
+      "rank": 400,
+      "skill_id": 354,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.18836747109889984
+    },
+    {
+      "rank": 401,
+      "skill_id": 465,
+      "skill": "战略规划",
+      "domain": "software_dev",
+      "score": -0.1922300159931183
+    },
+    {
+      "rank": 402,
+      "skill_id": 441,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.1948757767677307
+    },
+    {
+      "rank": 403,
+      "skill_id": 126,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.19489258527755737
+    },
+    {
+      "rank": 404,
+      "skill_id": 154,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.19631648063659668
+    },
+    {
+      "rank": 405,
+      "skill_id": 71,
+      "skill": "AutoCAD",
+      "domain": "software_dev",
+      "score": -0.19731703400611877
+    },
+    {
+      "rank": 406,
+      "skill_id": 255,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.2004600465297699
+    },
+    {
+      "rank": 407,
+      "skill_id": 147,
+      "skill": "Kubernetes",
+      "domain": "software_dev",
+      "score": -0.20525002479553223
+    },
+    {
+      "rank": 408,
+      "skill_id": 281,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -0.20570379495620728
+    },
+    {
+      "rank": 409,
+      "skill_id": 440,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.2092408537864685
+    },
+    {
+      "rank": 410,
+      "skill_id": 183,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -0.21035131812095642
+    },
+    {
+      "rank": 411,
+      "skill_id": 418,
+      "skill": "密码学",
+      "domain": "security",
+      "score": -0.2114061415195465
+    },
+    {
+      "rank": 412,
+      "skill_id": 589,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.21426421403884888
+    },
+    {
+      "rank": 413,
+      "skill_id": 153,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.21595227718353271
+    },
+    {
+      "rank": 414,
+      "skill_id": 112,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.21595498919487
+    },
+    {
+      "rank": 415,
+      "skill_id": 513,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.21612927317619324
+    },
+    {
+      "rank": 416,
+      "skill_id": 509,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.21639332175254822
+    },
+    {
+      "rank": 417,
+      "skill_id": 309,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.2170143574476242
+    },
+    {
+      "rank": 418,
+      "skill_id": 541,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.2194882333278656
+    },
+    {
+      "rank": 419,
+      "skill_id": 458,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -0.22334235906600952
+    },
+    {
+      "rank": 420,
+      "skill_id": 78,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.22607122361660004
+    },
+    {
+      "rank": 421,
+      "skill_id": 629,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.2329636663198471
+    },
+    {
+      "rank": 422,
+      "skill_id": 398,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": -0.23379665613174438
+    },
+    {
+      "rank": 423,
+      "skill_id": 364,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.23777082562446594
+    },
+    {
+      "rank": 424,
+      "skill_id": 377,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": -0.24316167831420898
+    },
+    {
+      "rank": 425,
+      "skill_id": 487,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.2489582896232605
+    },
+    {
+      "rank": 426,
+      "skill_id": 590,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.25154638290405273
+    },
+    {
+      "rank": 427,
+      "skill_id": 350,
+      "skill": "内容运营",
+      "domain": "marketing_comm",
+      "score": -0.2574802339076996
+    },
+    {
+      "rank": 428,
+      "skill_id": 229,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.2606126070022583
+    },
+    {
+      "rank": 429,
+      "skill_id": 87,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.26132872700691223
+    },
+    {
+      "rank": 430,
+      "skill_id": 50,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": -0.2616308927536011
+    },
+    {
+      "rank": 431,
+      "skill_id": 247,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.2632691264152527
+    },
+    {
+      "rank": 432,
+      "skill_id": 28,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.2655141353607178
+    },
+    {
+      "rank": 433,
+      "skill_id": 545,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.26681914925575256
+    },
+    {
+      "rank": 434,
+      "skill_id": 407,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.26705145835876465
+    },
+    {
+      "rank": 435,
+      "skill_id": 26,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.27104294300079346
+    },
+    {
+      "rank": 436,
+      "skill_id": 560,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -0.27381789684295654
+    },
+    {
+      "rank": 437,
+      "skill_id": 250,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.2779746353626251
+    },
+    {
+      "rank": 438,
+      "skill_id": 269,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": -0.2791515588760376
+    },
+    {
+      "rank": 439,
+      "skill_id": 450,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -0.2836270332336426
+    },
+    {
+      "rank": 440,
+      "skill_id": 156,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.2837996184825897
+    },
+    {
+      "rank": 441,
+      "skill_id": 212,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.2858163118362427
+    },
+    {
+      "rank": 442,
+      "skill_id": 249,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.29136091470718384
+    },
+    {
+      "rank": 443,
+      "skill_id": 491,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.292899489402771
+    },
+    {
+      "rank": 444,
+      "skill_id": 502,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": -0.2942425310611725
+    },
+    {
+      "rank": 445,
+      "skill_id": 77,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.2955268621444702
+    },
+    {
+      "rank": 446,
+      "skill_id": 304,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": -0.2965536117553711
+    },
+    {
+      "rank": 447,
+      "skill_id": 385,
+      "skill": "变革管理",
+      "domain": "consulting",
+      "score": -0.29827049374580383
+    },
+    {
+      "rank": 448,
+      "skill_id": 584,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.3085818886756897
+    },
+    {
+      "rank": 449,
+      "skill_id": 628,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.3122928738594055
+    },
+    {
+      "rank": 450,
+      "skill_id": 41,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.32189270853996277
+    },
+    {
+      "rank": 451,
+      "skill_id": 334,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": -0.3240748643875122
+    },
+    {
+      "rank": 452,
+      "skill_id": 570,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.3246932029724121
+    },
+    {
+      "rank": 453,
+      "skill_id": 79,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.32956182956695557
+    },
+    {
+      "rank": 454,
+      "skill_id": 655,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.3335442543029785
+    },
+    {
+      "rank": 455,
+      "skill_id": 223,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.33387356996536255
+    },
+    {
+      "rank": 456,
+      "skill_id": 508,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.3341396450996399
+    },
+    {
+      "rank": 457,
+      "skill_id": 625,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": -0.3366870582103729
+    },
+    {
+      "rank": 458,
+      "skill_id": 337,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -0.3427274227142334
+    },
+    {
+      "rank": 459,
+      "skill_id": 475,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -0.34338024258613586
+    },
+    {
+      "rank": 460,
+      "skill_id": 110,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.34532883763313293
+    },
+    {
+      "rank": 461,
+      "skill_id": 195,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -0.35549014806747437
+    },
+    {
+      "rank": 462,
+      "skill_id": 163,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.36340978741645813
+    },
+    {
+      "rank": 463,
+      "skill_id": 400,
+      "skill": "培训",
+      "domain": "sales_hr",
+      "score": -0.3634672462940216
+    },
+    {
+      "rank": 464,
+      "skill_id": 630,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.3700401186943054
+    },
+    {
+      "rank": 465,
+      "skill_id": 678,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.3716321587562561
+    },
+    {
+      "rank": 466,
+      "skill_id": 158,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.37269681692123413
+    },
+    {
+      "rank": 467,
+      "skill_id": 371,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.374441534280777
+    },
+    {
+      "rank": 468,
+      "skill_id": 76,
+      "skill": "CI/CD",
+      "domain": "cloud_devops",
+      "score": -0.3748810887336731
+    },
+    {
+      "rank": 469,
+      "skill_id": 659,
+      "skill": "边缘计算",
+      "domain": "software_dev",
+      "score": -0.375358521938324
+    },
+    {
+      "rank": 470,
+      "skill_id": 72,
+      "skill": "AutoCAD",
+      "domain": "software_dev",
+      "score": -0.37997421622276306
+    },
+    {
+      "rank": 471,
+      "skill_id": 482,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.38299939036369324
+    },
+    {
+      "rank": 472,
+      "skill_id": 121,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.38470447063446045
+    },
+    {
+      "rank": 473,
+      "skill_id": 75,
+      "skill": "AutoCAD",
+      "domain": "software_dev",
+      "score": -0.3847591280937195
+    },
+    {
+      "rank": 474,
+      "skill_id": 139,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": -0.38721954822540283
+    },
+    {
+      "rank": 475,
+      "skill_id": 362,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.393049955368042
+    },
+    {
+      "rank": 476,
+      "skill_id": 366,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.39451125264167786
+    },
+    {
+      "rank": 477,
+      "skill_id": 316,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.3990270495414734
+    },
+    {
+      "rank": 478,
+      "skill_id": 557,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -0.40061521530151367
+    },
+    {
+      "rank": 479,
+      "skill_id": 300,
+      "skill": "Terraform",
+      "domain": "software_dev",
+      "score": -0.40207356214523315
+    },
+    {
+      "rank": 480,
+      "skill_id": 338,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -0.40366411209106445
+    },
+    {
+      "rank": 481,
+      "skill_id": 92,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -0.4039961099624634
+    },
+    {
+      "rank": 482,
+      "skill_id": 346,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -0.4058305621147156
+    },
+    {
+      "rank": 483,
+      "skill_id": 439,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -0.40616071224212646
+    },
+    {
+      "rank": 484,
+      "skill_id": 607,
+      "skill": "网络运维",
+      "domain": "sysadmin_network",
+      "score": -0.40791624784469604
+    },
+    {
+      "rank": 485,
+      "skill_id": 674,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.4088888466358185
+    },
+    {
+      "rank": 486,
+      "skill_id": 55,
+      "skill": "AWS",
+      "domain": "cloud_devops",
+      "score": -0.4143919050693512
+    },
+    {
+      "rank": 487,
+      "skill_id": 222,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.41593098640441895
+    },
+    {
+      "rank": 488,
+      "skill_id": 196,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -0.42237281799316406
+    },
+    {
+      "rank": 489,
+      "skill_id": 531,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.4328364133834839
+    },
+    {
+      "rank": 490,
+      "skill_id": 349,
+      "skill": "元宇宙开发",
+      "domain": "web_frontend",
+      "score": -0.4350516200065613
+    },
+    {
+      "rank": 491,
+      "skill_id": 216,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.4422460198402405
+    },
+    {
+      "rank": 492,
+      "skill_id": 583,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.44318321347236633
+    },
+    {
+      "rank": 493,
+      "skill_id": 194,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -0.4440137445926666
+    },
+    {
+      "rank": 494,
+      "skill_id": 179,
+      "skill": "MATLAB",
+      "domain": "software_dev",
+      "score": -0.4444445073604584
+    },
+    {
+      "rank": 495,
+      "skill_id": 81,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.44580185413360596
+    },
+    {
+      "rank": 496,
+      "skill_id": 133,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": -0.4474402964115143
+    },
+    {
+      "rank": 497,
+      "skill_id": 546,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.4505579471588135
+    },
+    {
+      "rank": 498,
+      "skill_id": 547,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.45153120160102844
+    },
+    {
+      "rank": 499,
+      "skill_id": 101,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.45772024989128113
+    },
+    {
+      "rank": 500,
+      "skill_id": 264,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.4602072834968567
+    },
+    {
+      "rank": 501,
+      "skill_id": 52,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": -0.4694497287273407
+    },
+    {
+      "rank": 502,
+      "skill_id": 318,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.4721662998199463
+    },
+    {
+      "rank": 503,
+      "skill_id": 468,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -0.47299692034721375
+    },
+    {
+      "rank": 504,
+      "skill_id": 641,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.47317755222320557
+    },
+    {
+      "rank": 505,
+      "skill_id": 165,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.47361135482788086
+    },
+    {
+      "rank": 506,
+      "skill_id": 411,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.4748792052268982
+    },
+    {
+      "rank": 507,
+      "skill_id": 464,
+      "skill": "战略规划",
+      "domain": "software_dev",
+      "score": -0.48268452286720276
+    },
+    {
+      "rank": 508,
+      "skill_id": 272,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": -0.4836427569389343
+    },
+    {
+      "rank": 509,
+      "skill_id": 116,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -0.4851917028427124
+    },
+    {
+      "rank": 510,
+      "skill_id": 413,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.49079564213752747
+    },
+    {
+      "rank": 511,
+      "skill_id": 568,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.517433762550354
+    },
+    {
+      "rank": 512,
+      "skill_id": 681,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.5193800330162048
+    },
+    {
+      "rank": 513,
+      "skill_id": 646,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.5195896625518799
+    },
+    {
+      "rank": 514,
+      "skill_id": 466,
+      "skill": "招聘",
+      "domain": "sales_hr",
+      "score": -0.5225545167922974
+    },
+    {
+      "rank": 515,
+      "skill_id": 404,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.526092529296875
+    },
+    {
+      "rank": 516,
+      "skill_id": 324,
+      "skill": "业务分析",
+      "domain": "software_dev",
+      "score": -0.5290610790252686
+    },
+    {
+      "rank": 517,
+      "skill_id": 181,
+      "skill": "MLOps",
+      "domain": "cloud_devops",
+      "score": -0.5316983461380005
+    },
+    {
+      "rank": 518,
+      "skill_id": 667,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -0.5333660840988159
+    },
+    {
+      "rank": 519,
+      "skill_id": 248,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -0.5373990535736084
+    },
+    {
+      "rank": 520,
+      "skill_id": 507,
+      "skill": "数据安全",
+      "domain": "security",
+      "score": -0.5432863831520081
+    },
+    {
+      "rank": 521,
+      "skill_id": 131,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.5474464297294617
+    },
+    {
+      "rank": 522,
+      "skill_id": 597,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.5525476336479187
+    },
+    {
+      "rank": 523,
+      "skill_id": 275,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": -0.5554041266441345
+    },
+    {
+      "rank": 524,
+      "skill_id": 317,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.5580347776412964
+    },
+    {
+      "rank": 525,
+      "skill_id": 45,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": -0.5587238669395447
+    },
+    {
+      "rank": 526,
+      "skill_id": 529,
+      "skill": "数据治理",
+      "domain": "database",
+      "score": -0.5605369806289673
+    },
+    {
+      "rank": 527,
+      "skill_id": 383,
+      "skill": "华为云",
+      "domain": "software_dev",
+      "score": -0.5630064606666565
+    },
+    {
+      "rank": 528,
+      "skill_id": 516,
+      "skill": "数据安全",
+      "domain": "software_dev",
+      "score": -0.5882619619369507
+    },
+    {
+      "rank": 529,
+      "skill_id": 504,
+      "skill": "数字孪生",
+      "domain": "software_dev",
+      "score": -0.5885190963745117
+    },
+    {
+      "rank": 530,
+      "skill_id": 91,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -0.5920315980911255
+    },
+    {
+      "rank": 531,
+      "skill_id": 569,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.6038997173309326
+    },
+    {
+      "rank": 532,
+      "skill_id": 60,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": -0.605182409286499
+    },
+    {
+      "rank": 533,
+      "skill_id": 314,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.6233254671096802
+    },
+    {
+      "rank": 534,
+      "skill_id": 132,
+      "skill": "ITIL",
+      "domain": "management_finance",
+      "score": -0.6252437829971313
+    },
+    {
+      "rank": 535,
+      "skill_id": 426,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -0.6255968809127808
+    },
+    {
+      "rank": 536,
+      "skill_id": 554,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -0.6257795095443726
+    },
+    {
+      "rank": 537,
+      "skill_id": 408,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.6406452655792236
+    },
+    {
+      "rank": 538,
+      "skill_id": 279,
+      "skill": "Scrum",
+      "domain": "management_finance",
+      "score": -0.6492608785629272
+    },
+    {
+      "rank": 539,
+      "skill_id": 452,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -0.6577218174934387
+    },
+    {
+      "rank": 540,
+      "skill_id": 256,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.6591901779174805
+    },
+    {
+      "rank": 541,
+      "skill_id": 582,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.6610685586929321
+    },
+    {
+      "rank": 542,
+      "skill_id": 666,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -0.667314887046814
+    },
+    {
+      "rank": 543,
+      "skill_id": 414,
+      "skill": "大模型微调",
+      "domain": "software_dev",
+      "score": -0.6685999631881714
+    },
+    {
+      "rank": 544,
+      "skill_id": 661,
+      "skill": "边缘计算",
+      "domain": "software_dev",
+      "score": -0.6791273355484009
+    },
+    {
+      "rank": 545,
+      "skill_id": 201,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.6813294887542725
+    },
+    {
+      "rank": 546,
+      "skill_id": 677,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.6819084286689758
+    },
+    {
+      "rank": 547,
+      "skill_id": 417,
+      "skill": "客户运营",
+      "domain": "sales_hr",
+      "score": -0.6819799542427063
+    },
+    {
+      "rank": 548,
+      "skill_id": 59,
+      "skill": "AWS",
+      "domain": "software_dev",
+      "score": -0.6870655417442322
+    },
+    {
+      "rank": 549,
+      "skill_id": 328,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": -0.6935513615608215
+    },
+    {
+      "rank": 550,
+      "skill_id": 604,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.7061777114868164
+    },
+    {
+      "rank": 551,
+      "skill_id": 361,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -0.7084851861000061
+    },
+    {
+      "rank": 552,
+      "skill_id": 550,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -0.7249591946601868
+    },
+    {
+      "rank": 553,
+      "skill_id": 680,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.7279424667358398
+    },
+    {
+      "rank": 554,
+      "skill_id": 30,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.7283178567886353
+    },
+    {
+      "rank": 555,
+      "skill_id": 283,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -0.7297093868255615
+    },
+    {
+      "rank": 556,
+      "skill_id": 341,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -0.7318455576896667
+    },
+    {
+      "rank": 557,
+      "skill_id": 636,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -0.7327353358268738
+    },
+    {
+      "rank": 558,
+      "skill_id": 669,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -0.7381308078765869
+    },
+    {
+      "rank": 559,
+      "skill_id": 298,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": -0.7392709255218506
+    },
+    {
+      "rank": 560,
+      "skill_id": 387,
+      "skill": "变革管理",
+      "domain": "software_dev",
+      "score": -0.7405126690864563
+    },
+    {
+      "rank": 561,
+      "skill_id": 657,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.7536112070083618
+    },
+    {
+      "rank": 562,
+      "skill_id": 419,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -0.7550055980682373
+    },
+    {
+      "rank": 563,
+      "skill_id": 230,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -0.7566924095153809
+    },
+    {
+      "rank": 564,
+      "skill_id": 660,
+      "skill": "边缘计算",
+      "domain": "software_dev",
+      "score": -0.7573218941688538
+    },
+    {
+      "rank": 565,
+      "skill_id": 82,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -0.7621803879737854
+    },
+    {
+      "rank": 566,
+      "skill_id": 145,
+      "skill": "Kubernetes",
+      "domain": "cloud_devops",
+      "score": -0.7623580694198608
+    },
+    {
+      "rank": 567,
+      "skill_id": 588,
+      "skill": "渗透测试",
+      "domain": "software_dev",
+      "score": -0.7657676339149475
+    },
+    {
+      "rank": 568,
+      "skill_id": 127,
+      "skill": "ISO27001",
+      "domain": "software_dev",
+      "score": -0.7906666994094849
+    },
+    {
+      "rank": 569,
+      "skill_id": 620,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": -0.7913274168968201
+    },
+    {
+      "rank": 570,
+      "skill_id": 672,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -0.7920463681221008
+    },
+    {
+      "rank": 571,
+      "skill_id": 599,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.8004755973815918
+    },
+    {
+      "rank": 572,
+      "skill_id": 294,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": -0.8016222715377808
+    },
+    {
+      "rank": 573,
+      "skill_id": 207,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.8041018843650818
+    },
+    {
+      "rank": 574,
+      "skill_id": 668,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -0.8138061165809631
+    },
+    {
+      "rank": 575,
+      "skill_id": 480,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.8147901892662048
+    },
+    {
+      "rank": 576,
+      "skill_id": 485,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -0.8165285587310791
+    },
+    {
+      "rank": 577,
+      "skill_id": 564,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -0.8168104887008667
+    },
+    {
+      "rank": 578,
+      "skill_id": 656,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -0.8184186220169067
+    },
+    {
+      "rank": 579,
+      "skill_id": 205,
+      "skill": "PyTorch",
+      "domain": "software_dev",
+      "score": -0.8225443959236145
+    },
+    {
+      "rank": 580,
+      "skill_id": 307,
+      "skill": "Transformer",
+      "domain": "software_dev",
+      "score": -0.8291279077529907
+    },
+    {
+      "rank": 581,
+      "skill_id": 261,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.8353564739227295
+    },
+    {
+      "rank": 582,
+      "skill_id": 49,
+      "skill": "AIGC产品",
+      "domain": "software_dev",
+      "score": -0.8483457565307617
+    },
+    {
+      "rank": 583,
+      "skill_id": 684,
+      "skill": "项目管理",
+      "domain": "management_finance",
+      "score": -0.8537567257881165
+    },
+    {
+      "rank": 584,
+      "skill_id": 175,
+      "skill": "Linux",
+      "domain": "software_dev",
+      "score": -0.8640493750572205
+    },
+    {
+      "rank": 585,
+      "skill_id": 602,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -0.8725494146347046
+    },
+    {
+      "rank": 586,
+      "skill_id": 282,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -0.8767879605293274
+    },
+    {
+      "rank": 587,
+      "skill_id": 530,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -0.8828010559082031
+    },
+    {
+      "rank": 588,
+      "skill_id": 325,
+      "skill": "业务分析",
+      "domain": "software_dev",
+      "score": -0.8855806589126587
+    },
+    {
+      "rank": 589,
+      "skill_id": 266,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": -0.8944635987281799
+    },
+    {
+      "rank": 590,
+      "skill_id": 462,
+      "skill": "战略规划",
+      "domain": "software_dev",
+      "score": -0.8997189402580261
+    },
+    {
+      "rank": 591,
+      "skill_id": 675,
+      "skill": "隐私计算",
+      "domain": "software_dev",
+      "score": -0.9004802107810974
+    },
+    {
+      "rank": 592,
+      "skill_id": 429,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -0.9147523641586304
+    },
+    {
+      "rank": 593,
+      "skill_id": 95,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -0.9221579432487488
+    },
+    {
+      "rank": 594,
+      "skill_id": 477,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -0.9225155115127563
+    },
+    {
+      "rank": 595,
+      "skill_id": 166,
+      "skill": "LangChain",
+      "domain": "software_dev",
+      "score": -0.9321907758712769
+    },
+    {
+      "rank": 596,
+      "skill_id": 456,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -0.9494980573654175
+    },
+    {
+      "rank": 597,
+      "skill_id": 252,
+      "skill": "RPA开发",
+      "domain": "software_dev",
+      "score": -0.955791711807251
+    },
+    {
+      "rank": 598,
+      "skill_id": 27,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -0.9762289524078369
+    },
+    {
+      "rank": 599,
+      "skill_id": 365,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -1.0010522603988647
+    },
+    {
+      "rank": 600,
+      "skill_id": 556,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -1.001160740852356
+    },
+    {
+      "rank": 601,
+      "skill_id": 619,
+      "skill": "腾讯云",
+      "domain": "software_dev",
+      "score": -1.0070563554763794
+    },
+    {
+      "rank": 602,
+      "skill_id": 650,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -1.019226312637329
+    },
+    {
+      "rank": 603,
+      "skill_id": 549,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -1.0256866216659546
+    },
+    {
+      "rank": 604,
+      "skill_id": 233,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -1.0305931568145752
+    },
+    {
+      "rank": 605,
+      "skill_id": 191,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -1.0312432050704956
+    },
+    {
+      "rank": 606,
+      "skill_id": 640,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -1.040713906288147
+    },
+    {
+      "rank": 607,
+      "skill_id": 397,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": -1.0423564910888672
+    },
+    {
+      "rank": 608,
+      "skill_id": 340,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -1.0443626642227173
+    },
+    {
+      "rank": 609,
+      "skill_id": 136,
+      "skill": "Java",
+      "domain": "software_dev",
+      "score": -1.0513629913330078
+    },
+    {
+      "rank": 610,
+      "skill_id": 336,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -1.0515142679214478
+    },
+    {
+      "rank": 611,
+      "skill_id": 559,
+      "skill": "机器学习",
+      "domain": "software_dev",
+      "score": -1.0535961389541626
+    },
+    {
+      "rank": 612,
+      "skill_id": 381,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": -1.0552263259887695
+    },
+    {
+      "rank": 613,
+      "skill_id": 90,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -1.0617401599884033
+    },
+    {
+      "rank": 614,
+      "skill_id": 96,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -1.0686511993408203
+    },
+    {
+      "rank": 615,
+      "skill_id": 654,
+      "skill": "计算机视觉",
+      "domain": "software_dev",
+      "score": -1.072961688041687
+    },
+    {
+      "rank": 616,
+      "skill_id": 351,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -1.0744447708129883
+    },
+    {
+      "rank": 617,
+      "skill_id": 239,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -1.0751805305480957
+    },
+    {
+      "rank": 618,
+      "skill_id": 375,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": -1.0784947872161865
+    },
+    {
+      "rank": 619,
+      "skill_id": 295,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": -1.0900378227233887
+    },
+    {
+      "rank": 620,
+      "skill_id": 537,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -1.0930004119873047
+    },
+    {
+      "rank": 621,
+      "skill_id": 339,
+      "skill": "低代码开发",
+      "domain": "software_dev",
+      "score": -1.0977050065994263
+    },
+    {
+      "rank": 622,
+      "skill_id": 332,
+      "skill": "云原生",
+      "domain": "software_dev",
+      "score": -1.1068148612976074
+    },
+    {
+      "rank": 623,
+      "skill_id": 665,
+      "skill": "阿里云",
+      "domain": "software_dev",
+      "score": -1.1108976602554321
+    },
+    {
+      "rank": 624,
+      "skill_id": 63,
+      "skill": "Agent开发",
+      "domain": "software_dev",
+      "score": -1.1119918823242188
+    },
+    {
+      "rank": 625,
+      "skill_id": 286,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -1.1346516609191895
+    },
+    {
+      "rank": 626,
+      "skill_id": 187,
+      "skill": "MLOps",
+      "domain": "software_dev",
+      "score": -1.1370625495910645
+    },
+    {
+      "rank": 627,
+      "skill_id": 83,
+      "skill": "CI/CD",
+      "domain": "software_dev",
+      "score": -1.1383545398712158
+    },
+    {
+      "rank": 628,
+      "skill_id": 573,
+      "skill": "深度学习",
+      "domain": "software_dev",
+      "score": -1.1499778032302856
+    },
+    {
+      "rank": 629,
+      "skill_id": 432,
+      "skill": "工业互联网",
+      "domain": "software_dev",
+      "score": -1.171252727508545
+    },
+    {
+      "rank": 630,
+      "skill_id": 293,
+      "skill": "TensorFlow",
+      "domain": "software_dev",
+      "score": -1.191788673400879
+    },
+    {
+      "rank": 631,
+      "skill_id": 285,
+      "skill": "TCP/IP",
+      "domain": "software_dev",
+      "score": -1.2021353244781494
+    },
+    {
+      "rank": 632,
+      "skill_id": 265,
+      "skill": "React",
+      "domain": "web_frontend",
+      "score": -1.2400586605072021
+    },
+    {
+      "rank": 633,
+      "skill_id": 567,
+      "skill": "流程优化",
+      "domain": "software_dev",
+      "score": -1.2424046993255615
+    },
+    {
+      "rank": 634,
+      "skill_id": 471,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -1.2470355033874512
+    },
+    {
+      "rank": 635,
+      "skill_id": 449,
+      "skill": "微服务",
+      "domain": "software_dev",
+      "score": -1.253199577331543
+    },
+    {
+      "rank": 636,
+      "skill_id": 29,
+      "skill": "AIGC",
+      "domain": "software_dev",
+      "score": -1.2908275127410889
+    },
+    {
+      "rank": 637,
+      "skill_id": 499,
+      "skill": "数字孪生",
+      "domain": "engineering",
+      "score": -1.294083833694458
+    },
+    {
+      "rank": 638,
+      "skill_id": 605,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -1.2999026775360107
+    },
+    {
+      "rank": 639,
+      "skill_id": 93,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -1.3191683292388916
+    },
+    {
+      "rank": 640,
+      "skill_id": 392,
+      "skill": "向量数据库",
+      "domain": "software_dev",
+      "score": -1.3366565704345703
+    },
+    {
+      "rank": 641,
+      "skill_id": 438,
+      "skill": "强化学习",
+      "domain": "software_dev",
+      "score": -1.3416633605957031
+    },
+    {
+      "rank": 642,
+      "skill_id": 592,
+      "skill": "知识图谱",
+      "domain": "software_dev",
+      "score": -1.3438467979431152
+    },
+    {
+      "rank": 643,
+      "skill_id": 173,
+      "skill": "Linux",
+      "domain": "software_dev",
+      "score": -1.351759433746338
+    },
+    {
+      "rank": 644,
+      "skill_id": 479,
+      "skill": "提示词工程",
+      "domain": "software_dev",
+      "score": -1.3537814617156982
+    },
+    {
+      "rank": 645,
+      "skill_id": 277,
+      "skill": "Rust",
+      "domain": "software_dev",
+      "score": -1.3564190864562988
+    },
+    {
+      "rank": 646,
+      "skill_id": 240,
+      "skill": "RAG",
+      "domain": "software_dev",
+      "score": -1.36558198928833
+    },
+    {
+      "rank": 647,
+      "skill_id": 424,
+      "skill": "密码学",
+      "domain": "software_dev",
+      "score": -1.3887501955032349
+    },
+    {
+      "rank": 648,
+      "skill_id": 358,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -1.4087046384811401
+    },
+    {
+      "rank": 649,
+      "skill_id": 226,
+      "skill": "Python",
+      "domain": "software_dev",
+      "score": -1.424464225769043
+    },
+    {
+      "rank": 650,
+      "skill_id": 608,
+      "skill": "网络运维",
+      "domain": "software_dev",
+      "score": -1.4264572858810425
+    },
+    {
+      "rank": 651,
+      "skill_id": 372,
+      "skill": "分布式系统",
+      "domain": "software_dev",
+      "score": -1.432192325592041
+    },
+    {
+      "rank": 652,
+      "skill_id": 117,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -1.475421667098999
+    },
+    {
+      "rank": 653,
+      "skill_id": 97,
+      "skill": "Docker",
+      "domain": "software_dev",
+      "score": -1.5909702777862549
+    },
+    {
+      "rank": 654,
+      "skill_id": 526,
+      "skill": "数据标注",
+      "domain": "software_dev",
+      "score": -1.5969409942626953
+    },
+    {
+      "rank": 655,
+      "skill_id": 118,
+      "skill": "ISO27001",
+      "domain": "security",
+      "score": -1.6265149116516113
+    },
+    {
+      "rank": 656,
+      "skill_id": 109,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -1.635535717010498
+    },
+    {
+      "rank": 657,
+      "skill_id": 474,
+      "skill": "推荐算法",
+      "domain": "software_dev",
+      "score": -1.787473201751709
+    },
+    {
+      "rank": 658,
+      "skill_id": 379,
+      "skill": "区块链",
+      "domain": "software_dev",
+      "score": -1.8308433294296265
+    },
+    {
+      "rank": 659,
+      "skill_id": 542,
+      "skill": "智能合约",
+      "domain": "software_dev",
+      "score": -1.9284532070159912
+    },
+    {
+      "rank": 660,
+      "skill_id": 102,
+      "skill": "Go",
+      "domain": "software_dev",
+      "score": -1.9726005792617798
+    },
+    {
+      "rank": 661,
+      "skill_id": 637,
+      "skill": "自然语言处理",
+      "domain": "software_dev",
+      "score": -2.0370590686798096
+    }
+  ]
+}

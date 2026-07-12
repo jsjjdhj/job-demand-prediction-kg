@@ -18,6 +18,7 @@ torch.set_num_threads(max(1, torch.get_num_threads()))
 from data_gen import load_or_generate, time_split, START_DATE, END_DATE
 from models import build_model
 from training import make_signals, build_filter_index, train_epoch, evaluate
+from utils import get_device
 
 RESULTS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results")
 CKPT_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "checkpoints")
@@ -144,7 +145,12 @@ def main():
     ap.add_argument("--epochs", type=int, default=None)
     ap.add_argument("--max-eval", type=int, default=15000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--device", type=str, default=None,
+                    help="cpu | cuda | auto (default: auto, prefer GPU)")
     args = ap.parse_args()
+
+    device = args.device if args.device and args.device.lower() != "auto" else get_device()
+    print(f"[main] device = {device}", flush=True)
 
     t0 = time.time()
     quads, etypes, tranges, rel2id, id2rel, meta = load_or_generate(seed=42, verbose=True)
@@ -174,7 +180,7 @@ def main():
             epochs = DEFAULT_EPOCHS.get(name, 6)
         res = run_model(name, train, val, test, n_ent, n_rel, total_days,
                         epochs=epochs, max_eval=args.max_eval, seed=args.seed,
-                        filter_index=filter_index)
+                        filter_index=filter_index, device=device)
         results[name] = res
 
     # build Table 2 reproduction

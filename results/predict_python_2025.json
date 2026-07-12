@@ -1,0 +1,252 @@
+{
+  "task": "预测2025年最需要Python技能的岗位",
+  "target_year": 2025,
+  "target_skill": "Python",
+  "target_skill_id": 9737,
+  "models_used": [
+    "TA-DistMult",
+    "DE-DistMult"
+  ],
+  "timestamps_quarters": [
+    "2025-01-01",
+    "2025-04-01",
+    "2025-07-01",
+    "2025-10-01"
+  ],
+  "n_jobs_evaluated": 9736,
+  "domain_ranking": [
+    {
+      "rank": 1,
+      "domain": "software_dev",
+      "avg_score": 0.24290120601654053,
+      "n_jobs": 1360
+    },
+    {
+      "rank": 2,
+      "domain": "web_frontend",
+      "avg_score": 0.23978734016418457,
+      "n_jobs": 964
+    },
+    {
+      "rank": 3,
+      "domain": "sysadmin_network",
+      "avg_score": 0.1409059315919876,
+      "n_jobs": 982
+    },
+    {
+      "rank": 4,
+      "domain": "security",
+      "avg_score": 0.05367350950837135,
+      "n_jobs": 775
+    },
+    {
+      "rank": 5,
+      "domain": "data_ai",
+      "avg_score": 0.013804535381495953,
+      "n_jobs": 1204
+    },
+    {
+      "rank": 6,
+      "domain": "database",
+      "avg_score": -0.0714307501912117,
+      "n_jobs": 790
+    },
+    {
+      "rank": 7,
+      "domain": "cloud_devops",
+      "avg_score": -0.09523311257362366,
+      "n_jobs": 985
+    },
+    {
+      "rank": 8,
+      "domain": "management_finance",
+      "avg_score": -0.16475500166416168,
+      "n_jobs": 766
+    },
+    {
+      "rank": 9,
+      "domain": "marketing_comm",
+      "avg_score": -0.179618701338768,
+      "n_jobs": 572
+    },
+    {
+      "rank": 10,
+      "domain": "engineering",
+      "avg_score": -0.23418886959552765,
+      "n_jobs": 565
+    },
+    {
+      "rank": 11,
+      "domain": "consulting",
+      "avg_score": -0.31091630458831787,
+      "n_jobs": 473
+    },
+    {
+      "rank": 12,
+      "domain": "sales_hr",
+      "avg_score": -0.3317612409591675,
+      "n_jobs": 300
+    }
+  ],
+  "featured_jobs_ranking": [
+    {
+      "job": "Data Scientist",
+      "domain": "data_ai",
+      "score": 0.3981769382953644,
+      "global_rank": 3531
+    },
+    {
+      "job": "Security Analyst",
+      "domain": "security",
+      "score": 0.24458791315555573,
+      "global_rank": 4037
+    },
+    {
+      "job": "Consulting Engineer in IT Management",
+      "domain": "consulting",
+      "score": 0.07385960221290588,
+      "global_rank": 4604
+    },
+    {
+      "job": "Full Stack Developer",
+      "domain": "software_dev",
+      "score": 0.07225511968135834,
+      "global_rank": 4610
+    },
+    {
+      "job": "DevOps Engineer",
+      "domain": "cloud_devops",
+      "score": 0.03477759286761284,
+      "global_rank": 4731
+    },
+    {
+      "job": "Production Leader",
+      "domain": "engineering",
+      "score": -1.449577808380127,
+      "global_rank": 9119
+    }
+  ],
+  "top20_jobs": [
+    {
+      "rank": 1,
+      "job_id": 5727,
+      "domain": "web_frontend",
+      "score": 2.7013180255889893
+    },
+    {
+      "rank": 2,
+      "job_id": 6156,
+      "domain": "software_dev",
+      "score": 2.5658302307128906
+    },
+    {
+      "rank": 3,
+      "job_id": 401,
+      "domain": "software_dev",
+      "score": 2.564769983291626
+    },
+    {
+      "rank": 4,
+      "job_id": 2263,
+      "domain": "software_dev",
+      "score": 2.553746223449707
+    },
+    {
+      "rank": 5,
+      "job_id": 6737,
+      "domain": "web_frontend",
+      "score": 2.519881010055542
+    },
+    {
+      "rank": 6,
+      "job_id": 6454,
+      "domain": "security",
+      "score": 2.4794559478759766
+    },
+    {
+      "rank": 7,
+      "job_id": 3216,
+      "domain": "web_frontend",
+      "score": 2.472311496734619
+    },
+    {
+      "rank": 8,
+      "job_id": 3468,
+      "domain": "sysadmin_network",
+      "score": 2.4529714584350586
+    },
+    {
+      "rank": 9,
+      "job_id": 6460,
+      "domain": "database",
+      "score": 2.4322619438171387
+    },
+    {
+      "rank": 10,
+      "job_id": 9637,
+      "domain": "web_frontend",
+      "score": 2.4138360023498535
+    },
+    {
+      "rank": 11,
+      "job_id": 1412,
+      "domain": "software_dev",
+      "score": 2.409367561340332
+    },
+    {
+      "rank": 12,
+      "job_id": 667,
+      "domain": "sysadmin_network",
+      "score": 2.404151678085327
+    },
+    {
+      "rank": 13,
+      "job_id": 4257,
+      "domain": "web_frontend",
+      "score": 2.392033100128174
+    },
+    {
+      "rank": 14,
+      "job_id": 6942,
+      "domain": "sysadmin_network",
+      "score": 2.373694896697998
+    },
+    {
+      "rank": 15,
+      "job_id": 5636,
+      "domain": "software_dev",
+      "score": 2.3734188079833984
+    },
+    {
+      "rank": 16,
+      "job_id": 5221,
+      "domain": "software_dev",
+      "score": 2.3614020347595215
+    },
+    {
+      "rank": 17,
+      "job_id": 5894,
+      "domain": "software_dev",
+      "score": 2.3562464714050293
+    },
+    {
+      "rank": 18,
+      "job_id": 7490,
+      "domain": "management_finance",
+      "score": 2.341226577758789
+    },
+    {
+      "rank": 19,
+      "job_id": 5436,
+      "domain": "consulting",
+      "score": 2.3033995628356934
+    },
+    {
+      "rank": 20,
+      "job_id": 6669,
+      "domain": "web_frontend",
+      "score": 2.303363561630249
+    }
+  ],
+  "note": "2025超出训练数据时间范围(2005-2022)，分数为模型外推预测，用于趋势判断"
+}

@@ -1,21 +1,26 @@
-"""预测2026年最需要Python技能的岗位。
+"""预测指定年份最需要Python技能的岗位（默认2026，支持2025等多年度）。
 
 基于已训练的时序知识图谱嵌入模型（TA-DistMult + DE-DistMult 集成），
-对所有岗位实体计算 (job, requires, Python, 2026_timestamp) 的合理性分数，
-按分数排序得到2026年Python需求最高的岗位。
+对所有岗位实体计算 (job, requires, Python, target_year_timestamp) 的合理性分数，
+按分数排序得到目标年份Python需求最高的岗位。
 
 方法学（与论文 Section 4.5 案例研究一致）：
-  - 构造查询四元组 (job, requires, Python, ts_2026)
+  - 构造查询四元组 (job, requires, Python, ts_target_year)
   - 用模型对四元组打分，分数越高表示该岗位在时间 ts 越可能要求 Python
-  - 2026年超出训练时间范围(2005-2022)，属于模型外推预测
+  - 目标年份超出训练时间范围(2005-2022)，属于模型外推预测
 
 模型选择说明：
-  - TA-DistMult: 案例研究主用模型，时间通过LSTM处理8位数字token，可自然外推到2026
+  - TA-DistMult: 案例研究主用模型，时间通过LSTM处理8位数字token，可自然外推到目标年份
   - DE-DistMult: 时间通过sigmoid函数建模，可外推；作为集成补充
-  - Tero: 时间嵌入为按时间戳查表(n_time=TOTAL_DAYS+1)，2026超出范围，不使用
+  - Tero: 时间嵌入为按时间戳查表(n_time=TOTAL_DAYS+1)，超出范围，不使用
+
+用法:
+  python predict_python_2026.py              # 默认预测 2026
+  python predict_python_2026.py --year 2025  # 预测 2025
+  python predict_python_2026.py --year 2026  # 预测 2026
 """
 from __future__ import annotations
-import sys, os, json
+import sys, os, json, argparse
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
 import numpy as np
 import torch
@@ -26,7 +31,7 @@ import matplotlib.pyplot as plt
 from data_gen import (load_or_generate, START_DATE, END_DATE,
                       SKILL_POOL, DOMAINS)
 from utils import (load_trained_model, score_over_time, resolve_skill_id_by_name,
-                   resolve_featured_jobs, setup_chinese_font)
+                   resolve_featured_jobs, setup_chinese_font, get_device)
 
 setup_chinese_font()
 
@@ -51,11 +56,17 @@ def zscore(x):
 
 
 def main():
-    device = "cpu"
+    ap = argparse.ArgumentParser(description="预测指定年份最需要Python技能的岗位")
+    ap.add_argument("--year", type=int, default=2026,
+                    help="预测年份，默认2026（支持2025等多年度外推预测）")
+    args = ap.parse_args()
+    target_year = args.year
+
+    device = get_device()
 
     # ---- 加载数据 ----
     print("=" * 70)
-    print("2026年Python技能岗位需求预测")
+    print(f"{target_year}年Python技能岗位需求预测")
     print("=" * 70)
     print("\n[1/5] 加载合成 T-JobEdKG 数据...")
     quads, etypes, tranges, rel2id, id2rel, meta = load_or_generate(seed=42, verbose=False)
@@ -75,14 +86,15 @@ def main():
     featured_jobs = resolve_featured_jobs(domain_of, tranges)
     print(f"  代表性岗位: {featured_jobs}")
 
-    # ---- 构造 2026 年时间戳（季度） ----
-    # 2026 年四个季度的时间戳（day-index）
-    quarters_2026 = ["2026-01-01", "2026-04-01", "2026-07-01", "2026-10-01"]
-    ts_2026 = np.array([
-        (np.datetime64(d) - START_DATE).astype(np.int64) for d in quarters_2026
+    # ---- 构造目标年份时间戳（季度） ----
+    # 目标年份四个季度的时间戳（day-index）
+    quarters = [f"{target_year}-01-01", f"{target_year}-04-01",
+                f"{target_year}-07-01", f"{target_year}-10-01"]
+    ts_target = np.array([
+        (np.datetime64(d) - START_DATE).astype(np.int64) for d in quarters
     ], dtype=np.int64)
-    print(f"  2026 季度时间戳: {ts_2026}")
-    print(f"  注: 2026 超出训练范围({TOTAL_DAYS}天)，属于模型外推预测")
+    print(f"  {target_year} 季度时间戳: {ts_target}")
+    print(f"  注: {target_year} 超出训练范围({TOTAL_DAYS}天)，属于模型外推预测")
 
     # ---- 加载模型并计算分数 ----
     print("\n[3/5] 加载模型并计算所有岗位的 Python 需求分数...")
@@ -96,7 +108,7 @@ def main():
     for mname in ENSEMBLE_MODELS:
         print(f"  加载 {mname}...")
         model = load_trained_model(mname, len(etypes), len(id2rel), TOTAL_DAYS + 1, device)
-        scores = score_over_time(model, all_jobs, np.array([python_id]), ts_2026,
+        scores = score_over_time(model, all_jobs, np.array([python_id]), ts_target,
                                  requires_rid, device)
         # score_over_time 返回 (N, 1, T)，取 [:, 0, :] 得到 (N, T)
         # 4个季度取平均 -> 每个岗位一个分数
@@ -125,13 +137,13 @@ def main():
     print("\n[5/5] 预测结果")
     print("-" * 70)
 
-    print("\n【2026年 Python 需求最高的岗位领域 Top 12】")
+    print(f"\n【{target_year}年 Python 需求最高的岗位领域 Top 12】")
     print(f"{'排名':<6}{'领域(domain)':<28}{'平均分数':<12}{'岗位数':<8}")
     for rank, (dom, sc) in enumerate(domain_rank, 1):
         n = len(domain_scores[dom])
         print(f"{rank:<6}{dom:<28}{sc:<+12.4f}{n:<8}")
 
-    print("\n【代表性岗位 2026 Python 需求分数】")
+    print(f"\n【代表性岗位 {target_year} Python 需求分数】")
     featured_results = []
     for jname, jid in featured_jobs.items():
         idx = np.where(all_jobs == jid)[0][0]
@@ -145,7 +157,7 @@ def main():
         rank = int(np.where(order == idx)[0][0]) + 1
         print(f"{jname:<42}{dom:<16}{sc:<+10.4f}{rank:<8}")
 
-    print("\n【2026年 Python 需求分数最高的 Top 20 岗位实体】")
+    print(f"\n【{target_year}年 Python 需求分数最高的 Top 20 岗位实体】")
     print(f"{'排名':<6}{'岗位id':<12}{'领域':<22}{'分数':<10}")
     for rank, i in enumerate(order[:20], 1):
         jid = int(all_jobs[i])
@@ -154,12 +166,12 @@ def main():
 
     # ---- 保存结果到 JSON ----
     result_json = {
-        "task": "预测2026年最需要Python技能的岗位",
-        "target_year": 2026,
+        "task": f"预测{target_year}年最需要Python技能的岗位",
+        "target_year": target_year,
         "target_skill": "Python",
         "target_skill_id": int(python_id),
         "models_used": loaded_models,
-        "timestamps_2026_quarters": quarters_2026,
+        "timestamps_quarters": quarters,
         "n_jobs_evaluated": int(len(all_jobs)),
         "domain_ranking": [
             {"rank": i + 1, "domain": dom, "avg_score": sc,
@@ -176,28 +188,28 @@ def main():
              "score": float(final_scores[idx])}
             for i, idx in enumerate(order[:20])
         ],
-        "note": "2026超出训练数据时间范围(2005-2022)，分数为模型外推预测，用于趋势判断",
+        "note": f"{target_year}超出训练数据时间范围(2005-2022)，分数为模型外推预测，用于趋势判断",
     }
-    out_json = os.path.join(RESULTS_DIR, "predict_python_2026.json")
+    out_json = os.path.join(RESULTS_DIR, f"predict_python_{target_year}.json")
     with open(out_json, "w", encoding="utf-8") as f:
         json.dump(result_json, f, ensure_ascii=False, indent=2)
     print(f"\n结果已保存: {out_json}")
 
     # ---- 可视化 ----
     print("\n生成可视化图表...")
-    plot_domain_bar(domain_rank, loaded_models)
+    plot_domain_bar(domain_rank, loaded_models, target_year)
     plot_featured_trend(loaded_models_dict, python_id, requires_rid, featured_jobs,
-                        domain_of, device)
-    plot_top20_bar(order, all_jobs, final_scores, domain_of)
+                        domain_of, device, target_year)
+    plot_top20_bar(order, all_jobs, final_scores, domain_of, target_year)
     print(f"图表已保存到: {VIZ_DIR}")
-    print("\n预测完成。")
+    print(f"\n{target_year}年预测完成。")
 
 
 # ---------------------------------------------------------------------------
 # 可视化函数
 # ---------------------------------------------------------------------------
-def plot_domain_bar(domain_rank, model_names):
-    """条形图: 2026年各领域 Python 需求平均分。"""
+def plot_domain_bar(domain_rank, model_names, target_year=2026):
+    """条形图: 目标年份各领域 Python 需求平均分。"""
     fig, ax = plt.subplots(figsize=(12, 6))
     doms = [d for d, _ in domain_rank]
     scs = [s for _, s in domain_rank]
@@ -205,7 +217,7 @@ def plot_domain_bar(domain_rank, model_names):
     bars = ax.barh(doms, scs, color=colors, edgecolor="black", linewidth=0.5)
     ax.invert_yaxis()
     ax.set_xlabel("Python 需求分数 (z-score, 集成平均)", fontsize=11)
-    ax.set_title(f"2026年各岗位领域对 Python 技能的需求预测\n(集成模型: {', '.join(model_names)})",
+    ax.set_title(f"{target_year}年各岗位领域对 Python 技能的需求预测\n(集成模型: {', '.join(model_names)})",
                 fontsize=13)
     ax.grid(True, axis="x", alpha=0.3)
     ax.axvline(0, color="black", linewidth=0.8)
@@ -215,18 +227,18 @@ def plot_domain_bar(domain_rank, model_names):
                 f"{sc:+.3f}", va="center", ha="left" if sc >= 0 else "right",
                 fontsize=9)
     plt.tight_layout()
-    p = os.path.join(VIZ_DIR, "predict2026_python_by_domain.png")
+    p = os.path.join(VIZ_DIR, f"predict{target_year}_python_by_domain.png")
     plt.savefig(p, dpi=130, bbox_inches="tight")
     plt.close()
 
 
 def plot_featured_trend(models_dict, python_id, requires_rid, featured_jobs,
-                        domain_of, device):
-    """趋势线: 代表性岗位 Python 需求随时间(2010-2026)的演变。"""
-    # 季度时间戳 2010-2026
+                        domain_of, device, target_year=2026):
+    """趋势线: 代表性岗位 Python 需求随时间(2010-目标年份)的演变。"""
+    # 季度时间戳 2010-目标年份
     dates = []
     y, m = 2010, 1
-    while (y, m) <= (2026, 10):
+    while (y, m) <= (target_year, 10):
         dates.append(np.datetime64(f"{y:04d}-{m:02d}-01"))
         m += 3
         if m > 12:
@@ -252,25 +264,25 @@ def plot_featured_trend(models_dict, python_id, requires_rid, featured_jobs,
     for i, jname in enumerate(job_names):
         ax.plot(dates, trend[i], marker="o", markersize=3, linewidth=2,
                 label=jname, color=colors[i])
-    # 高亮 2026 外推区间
-    ax.axvspan(np.datetime64("2022-10-01"), np.datetime64("2026-10-01"),
-               alpha=0.12, color="red", label="外推预测区间(2023-2026)")
+    # 高亮外推区间
+    ax.axvspan(np.datetime64("2022-10-01"), np.datetime64(f"{target_year}-10-01"),
+               alpha=0.12, color="red", label=f"外推预测区间(2023-{target_year})")
     ax.axvline(np.datetime64("2022-09-30"), color="gray", linestyle="--",
                alpha=0.6, label="训练数据截止")
     ax.set_xlabel("时间", fontsize=11)
     ax.set_ylabel("Python 需求分数 (z-score, 集成平均)", fontsize=11)
-    ax.set_title("代表性岗位 Python 技能需求随时间演变 (2010-2026 预测)", fontsize=13)
+    ax.set_title(f"代表性岗位 Python 技能需求随时间演变 (2010-{target_year} 预测)", fontsize=13)
     ax.legend(loc="best", fontsize=9)
     ax.grid(True, alpha=0.3)
     plt.setp(ax.get_xticklabels(), rotation=30, ha="right")
     plt.tight_layout()
-    p = os.path.join(VIZ_DIR, "predict2026_python_trend.png")
+    p = os.path.join(VIZ_DIR, f"predict{target_year}_python_trend.png")
     plt.savefig(p, dpi=130, bbox_inches="tight")
     plt.close()
 
 
-def plot_top20_bar(order, all_jobs, final_scores, domain_of):
-    """条形图: 2026年 Python 需求 Top 20 岗位(按领域着色)。"""
+def plot_top20_bar(order, all_jobs, final_scores, domain_of, target_year=2026):
+    """条形图: 目标年份 Python 需求 Top 20 岗位(按领域着色)。"""
     top_idx = order[:20]
     top_ids = all_jobs[top_idx]
     top_sc = final_scores[top_idx]
@@ -287,7 +299,7 @@ def plot_top20_bar(order, all_jobs, final_scores, domain_of):
     ax.set_yticklabels(labels, fontsize=9)
     ax.invert_yaxis()
     ax.set_xlabel("Python 需求分数 (z-score, 集成平均)", fontsize=11)
-    ax.set_title("2026年 Python 需求预测 Top 20 岗位", fontsize=13)
+    ax.set_title(f"{target_year}年 Python 需求预测 Top 20 岗位", fontsize=13)
     ax.grid(True, axis="x", alpha=0.3)
     for bar, sc in zip(bars, top_sc):
         ax.text(bar.get_width() + 0.02, bar.get_y() + bar.get_height() / 2,
@@ -303,7 +315,7 @@ def plot_top20_bar(order, all_jobs, final_scores, domain_of):
                                  edgecolor="black", label=d))
     ax.legend(handles=handles, loc="lower right", fontsize=8, title="领域")
     plt.tight_layout()
-    p = os.path.join(VIZ_DIR, "predict2026_python_top20_jobs.png")
+    p = os.path.join(VIZ_DIR, f"predict{target_year}_python_top20_jobs.png")
     plt.savefig(p, dpi=130, bbox_inches="tight")
     plt.close()
 
